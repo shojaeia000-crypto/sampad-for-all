@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغزستان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&family=Changa:wght@400;700;900&family=Kufam:wght@400;700&family=Lalezar&family=Mirza:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Rakkas&family=Reem+Kufi:wght@400;700&family=Vazirmatn:wght@400;700;900&family=Tajawal:wght@400;700&family=Readex+Pro:wght@400;700&family=Harmattan:wght@400;700&family=Lemonada:wght@400;700&family=Markazi+Text:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Katibeh&family=Jomhuria&family=El+Messiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Alexandria:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Zain:wght@400;700&family=Marhey:wght@400;700&family=Vibes&family=Dubai:wght@400;700&family=Fustat:wght@400;700&family=Mada:wght@400;700&family=Ruwudu:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb;--card:#ffffff;--text:#1e293b;--muted:#64748b;--accent:#2563eb;--accent-soft:#e0ecff;
+  --ok:#16a34a;--ok-soft:#dcfce7;--danger:#dc2626;--border:#e2e8f0;--drop:#f8fafc;
+  --shadow:0 1px 3px rgba(15,23,42,.08),0 4px 12px rgba(15,23,42,.05);
+
+  /* Style tokens (changed per theme) */
+  --bg-image:none;
+  --font:'Vazirmatn',Tahoma,sans-serif;
+  --title-weight:700;
+  --track:normal;
+  --radius:16px;
+  --card-bg:var(--card);
+  --card-border:1px solid var(--border);
+  --card-shadow:var(--shadow);
+  --card-inset:inset 0 0 0 transparent;
+  --card-blur:none;
+  --num-radius:12px;
+  --pill-radius:999px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-palette]){
+    --bg:#0b1220;--card:#162132;--text:#e2e8f0;--muted:#94a3b8;--accent:#60a5fa;--accent-soft:#1e3a5f;
+    --ok:#4ade80;--ok-soft:#14532d;--danger:#f87171;--border:#2a3a52;--drop:#1b2a40;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:var(--font);color:var(--text);line-height:1.7;min-height:100vh;
+  background-color:var(--bg);background-image:var(--bg-image);background-attachment:fixed;
+  transition:background-color .4s,color .4s;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+
+header{text-align:center;margin-bottom:24px}
+h1{font-size:1.7rem;margin:0 0 6px;font-weight:var(--title-weight);letter-spacing:var(--track)}
+header p{color:var(--muted);margin:0 0 16px}
+.summary{display:inline-flex;align-items:center;gap:10px;background:var(--card-bg);border:var(--card-border);border-radius:var(--pill-radius);padding:8px 16px;box-shadow:var(--card-shadow);font-size:.95rem;backdrop-filter:var(--card-blur)}
+.summary strong{color:var(--accent)}
+.bar{width:160px;height:8px;background:var(--border);border-radius:99px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--accent);transition:width .3s}
+
+.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 0}
+.theme-btn{font:inherit;font-size:.85rem;cursor:pointer;border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:var(--pill-radius);padding:6px 14px 6px 10px;display:inline-flex;align-items:center;gap:8px;transition:all .15s}
+.theme-btn .dot{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.theme-btn:hover{transform:translateY(-1px)}
+.theme-btn.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+.toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.btn{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:calc(var(--radius)*.6);padding:8px 14px;transition:all .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:var(--danger);background:transparent}
+.btn.danger:hover{background:var(--danger);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{
+  background:var(--card-bg);border:var(--card-border);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--card-inset),var(--card-shadow);backdrop-filter:var(--card-blur);-webkit-backdrop-filter:var(--card-blur);
+  display:flex;flex-direction:column;gap:12px;transition:border-color .2s,box-shadow .2s;
+}
+.card.done{border-color:var(--ok)}
+.head{display:flex;align-items:flex-start;gap:12px}
+.num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--num-radius);background:var(--accent-soft);color:var(--accent);font-weight:bold}
+.head-text{flex:1;min-width:0}
+.head h2{font-size:1.05rem;margin:0;font-weight:var(--title-weight);letter-spacing:var(--track)}
+.desc{color:var(--muted);margin:2px 0 0;font-size:.9rem}
+.badge{flex:0 0 auto;font-size:.75rem;padding:3px 10px;border-radius:var(--pill-radius);background:var(--border);color:var(--muted);white-space:nowrap}
+.card.done .badge{background:var(--ok-soft);color:var(--ok)}
+
+.drop{border:2px dashed var(--border);border-radius:calc(var(--radius)*.75);padding:16px;text-align:center;background:var(--drop);cursor:pointer;transition:all .15s;outline:none}
+.drop:hover,.drop:focus-visible,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{display:none}
+.drop .t{font-weight:bold;color:var(--accent)}
+.drop small{display:block;color:var(--muted);margin-top:4px}
+
+.preview{display:none;flex-direction:column;gap:8px}
+.card.done .preview{display:flex}
+.card.done .drop{display:none}
+video{width:100%;border-radius:calc(var(--radius)*.6);background:#000;max-height:240px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left;min-width:0}
+.actions{display:flex;gap:6px;flex:0 0 auto}
+.actions .btn{padding:4px 10px;font-size:.85rem}
+
+.error{color:var(--danger);font-size:.85rem;min-height:1.2em;text-align:center}
+.notice{color:var(--muted);font-size:.85rem;text-align:center;margin-top:24px}
+.sym{flex:0 0 auto;width:60px;height:60px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.28));transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.sym svg{display:block;width:100%;height:100%;overflow:visible}
+.card:hover .sym{transform:translateY(-5px) rotate(-6deg) scale(1.06);filter:drop-shadow(0 12px 16px rgba(0,0,0,.32))}
+.brand{display:flex;justify-content:center;margin-bottom:4px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28));animation:brandFloat 4.5s ease-in-out infinite}
+.brand svg{display:block;overflow:visible}
+@keyframes brandFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.03)}}
+/* ---- Visual polish (applies to every theme) ---- */
+h1{background:linear-gradient(90deg,var(--text) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
+.card{transition:transform .25s ease,box-shadow .25s ease,border-color .2s}
+.card:hover{transform:translateY(-3px)}
+.num{background:linear-gradient(135deg,var(--accent),var(--ok));color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.card.done .num{box-shadow:0 0 0 3px var(--ok-soft),0 4px 12px rgba(0,0,0,.12)}
+.drop{transition:background .2s,border-color .2s,transform .15s}
+.drop:hover{transform:translateY(-1px)}
+.drop:active{transform:scale(.99)}
+video{box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.theme-btn{transition:transform .15s,box-shadow .2s,border-color .2s}
+.theme-btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.bar{box-shadow:inset 0 1px 2px rgba(0,0,0,.1)}
+.bar div{background:linear-gradient(90deg,var(--accent),var(--ok));box-shadow:0 0 10px var(--accent-soft)}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-thumb{background:var(--accent-soft);border-radius:99px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* Theme-specific flourishes */
+[data-palette="neon"] h1,[data-palette="festival"] h1{text-shadow:0 0 18px rgba(232,121,249,.35)}
+[data-palette="cyber"] h1{text-shadow:0 0 12px rgba(34,255,136,.45)}
+[data-palette="cyber"] .card{background-image:repeating-linear-gradient(0deg,rgba(34,255,136,.035) 0 1px,transparent 1px 3px)}
+[data-palette="galaxy"] .card{border-image:linear-gradient(135deg,#818cf8,#5eead4,#818cf8) 1}
+[data-palette="galaxy"] .num{background:linear-gradient(135deg,#4338ca,#0f766e)}
+[data-palette="sunset"] .num{background:linear-gradient(135deg,#ea580c,#facc15)}
+[data-palette="ocean"] .card:hover{box-shadow:0 14px 40px rgba(2,132,199,.28)}
+[data-palette="candy"] .card:hover{box-shadow:0 14px 0 rgba(219,39,119,.15)}
+[data-palette="midnight"] .card:hover{box-shadow:0 18px 40px rgba(0,0,0,.6)}
+[data-palette="lemon"] .card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #111827}
+[data-palette="lemon"] h1{color:var(--text);background:none;text-shadow:3px 3px 0 #fff}
+[data-palette="scroll"] h1{color:var(--text);background:none}
+[data-palette="vintage"] h1{color:var(--text);background:none}
+[data-palette="calligraphy"] h1{background:linear-gradient(90deg,#8a6d1f,#f5e28a,#d4af37);-webkit-background-clip:text;background-clip:text}
+[data-palette="fire"] .card:hover{box-shadow:0 0 34px rgba(249,115,22,.45)}
+
+.hidden{display:none!important}
+/* header & tabs */
+header{text-align:center;margin-bottom:20px}
+.brand{display:flex;justify-content:center;animation:brandFloat 4.5s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.28))}
+h1{font-size:1.8rem;font-weight:900;margin:6px 0 4px}
+header p{color:var(--muted);margin:0 0 14px}
+.tabs{display:inline-flex;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px;box-shadow:var(--shadow)}
+.tab{font:inherit;cursor:pointer;border:none;background:transparent;color:var(--muted);border-radius:999px;padding:8px 20px;transition:all .15s}
+.tab.active{background:var(--accent);color:#fff}
+
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+/* ---------- Tests view ---------- */
+.grid-sec{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.tcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.14)}
+.sec{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.sym{width:78px;height:78px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.3));transition:transform .35s cubic-bezier(.34,1.56,.64,1),filter .3s}
+.sec:hover .sym{transform:translateY(-6px) rotate(-6deg) scale(1.08);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}
+.sym svg{display:block;width:100%;height:100%;overflow:visible}
+.sec h2{margin:0;font-size:1.1rem}
+.sec p{margin:0;color:var(--muted);font-size:.9rem}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.topbar strong{font-size:1.1rem}
+.q{border-bottom:1px solid var(--border);padding:14px 0}
+.q:last-child{border-bottom:none}
+.qn{color:var(--accent);font-weight:700;margin-bottom:6px}
+.qs{margin-bottom:10px;overflow-x:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.opt{font:inherit;cursor:pointer;background:var(--card);color:var(--text);border:2px solid var(--border);border-radius:12px;padding:8px;display:flex;align-items:center;justify-content:center;min-height:52px;transition:all .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+.pager{display:flex;justify-content:space-between;align-items:center;margin:16px 0;gap:10px}
+.score{font-size:2.2rem;font-weight:900;color:var(--accent);text-align:center}
+.filters{display:flex;gap:8px;margin:14px 0}
+.sheet{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--border);padding:8px;text-align:center;vertical-align:middle}
+th{position:sticky;top:0;background:var(--card)}
+td.sq{text-align:right;min-width:260px}
+td.sq svg{max-width:100%;height:auto}
+.mark-ok{color:var(--ok);font-weight:700}
+.mark-bad{color:var(--danger);font-weight:700}
+.jump{cursor:pointer;color:var(--accent);font-weight:700;text-decoration:underline}
+.expl{text-align:right;font-size:.85rem;color:var(--muted);min-width:220px}
+.unans{color:var(--muted);font-weight:700}
+tr.bad td{background:color-mix(in srgb,var(--danger) 6%,transparent)}
+
+/* ---------- Academic advisor ---------- */
+.adv-wrap{max-width:720px;margin:0 auto}
+.adv-profile{display:flex;align-items:center;gap:16px;margin-bottom:18px;padding:14px 18px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.adv-avatar{flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.2))}
+.adv-name{margin:0 0 4px;font-size:1.2rem;font-weight:var(--title-weight)}
+.adv-role{margin:0;color:var(--muted);font-size:.9rem}
+.adv-chat{display:flex;flex-direction:column;gap:12px;min-height:280px;max-height:52vh;overflow-y:auto;padding:8px 4px 16px}
+.adv-msg{max-width:88%;padding:12px 16px;border-radius:18px;line-height:1.75;font-size:.95rem;animation:advIn .25s ease}
+.adv-msg.bot{align-self:flex-start;background:var(--card);border:1px solid var(--border);border-bottom-right-radius:6px;box-shadow:var(--shadow)}
+.adv-msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-bottom-left-radius:6px}
+.adv-msg.bot strong{color:var(--accent)}
+@keyframes advIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.adv-choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;justify-content:flex-start}
+.adv-choices .btn{border-radius:999px;padding:10px 16px}
+.adv-choices .btn:hover,.adv-choices .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.adv-input-row{display:flex;gap:8px;margin-bottom:12px}
+.adv-input{flex:1;font:inherit;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);outline:none}
+.adv-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.adv-actions{text-align:center;margin-top:8px}
+.adv-card{background:color-mix(in srgb,var(--accent) 8%,var(--card));border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:8px}
+.adv-card h4{margin:0 0 6px;font-size:1rem;color:var(--accent)}
+.adv-card ul{margin:0;padding-right:18px}
+.adv-card li{margin:4px 0}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مغزستان">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand" aria-hidden="true">
+      <svg viewBox="0 0 100 100" width="96" height="96">
+        <defs>
+          <radialGradient id="brainG" cx="0.30" cy="0.26" r="0.82">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="18%" style="stop-color:var(--accent)" stop-opacity="0.98"/>
+            <stop offset="55%" style="stop-color:var(--accent)"/>
+            <stop offset="100%" style="stop-color:var(--ok)"/>
+          </radialGradient>
+          <linearGradient id="brainShade" x1="0.15" y1="0.1" x2="0.95" y2="0.95">
+            <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+            <stop offset="55%" stop-color="#000" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0.32"/>
+          </linearGradient>
+          <linearGradient id="brainRim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.35"/>
+            <stop offset="40%" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0.15"/>
+          </linearGradient>
+          <filter id="brainSoft" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur"/>
+            <feOffset in="blur" dy="1.5" result="off"/>
+            <feFlood flood-color="#000" flood-opacity="0.22"/>
+            <feComposite in2="off" operator="in" result="shadow"/>
+            <feMerge>
+              <feMergeNode in="shadow"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <!-- ground shadow -->
+        <ellipse cx="50" cy="93" rx="30" ry="5" fill="rgba(0,0,0,0.30)"/>
+        <!-- brain body -->
+        <g filter="url(#brainSoft)">
+          <path d="M50 7
+            C66 2 82 8 86 24
+            C97 28 100 42 95 54
+            C100 66 95 80 82 85
+            C78 96 64 100 50 94
+            C36 100 22 96 18 85
+            C5 80 0 66 5 54
+            C0 42 3 28 14 24
+            C18 8 34 2 50 7Z" fill="url(#brainG)"/>
+          <path d="M50 7
+            C66 2 82 8 86 24
+            C97 28 100 42 95 54
+            C100 66 95 80 82 85
+            C78 96 64 100 50 94
+            C36 100 22 96 18 85
+            C5 80 0 66 5 54
+            C0 42 3 28 14 24
+            C18 8 34 2 50 7Z" fill="url(#brainShade)"/>
+          <path d="M50 7
+            C66 2 82 8 86 24
+            C97 28 100 42 95 54
+            C100 66 95 80 82 85
+            C78 96 64 100 50 94
+            C36 100 22 96 18 85
+            C5 80 0 66 5 54
+            C0 42 3 28 14 24
+            C18 8 34 2 50 7Z" fill="url(#brainRim)"/>
+        </g>
+        <!-- folds / gyri -->
+        <g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.58">
+          <path d="M28 36 C34 44 40 30 48 38 C54 44 60 36 68 40"/>
+          <path d="M24 52 C32 48 38 58 48 52 C56 48 62 56 72 50"/>
+          <path d="M30 66 C38 62 44 70 52 66 C58 63 64 68 70 64"/>
+          <path d="M56 26 C62 32 68 30 74 38"/>
+          <path d="M22 42 C26 36 30 40 34 34"/>
+          <path d="M58 70 C64 66 68 72 74 68"/>
+        </g>
+        <!-- specular highlight -->
+        <ellipse cx="32" cy="24" rx="13" ry="6.5" fill="#fff" opacity="0.45" transform="rotate(-30 32 24)"/>
+        <ellipse cx="62" cy="48" rx="7" ry="3.5" fill="#fff" opacity="0.14" transform="rotate(18 62 48)"/>
+        <!-- center crease -->
+        <path d="M50 18 C48 36 48 54 50 72" fill="none" stroke="#fff" stroke-width="1.6" opacity="0.25" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>مغزستان</h1>
+    <p>برای هر بخش یک ویدیو آپلود کنید؛ با کلیک یا کشیدن فایل روی کارت</p>
+    <div class="summary">
+      <span>بخش‌های آماده: <strong id="doneCount">۰</strong> از ۱۰</span>
+      <div class="bar"><div id="progress"></div></div>
+    </div>
+    <div class="themes" id="themes"></div>
+
+  </header>
+  <nav class="tabs" style="display:flex;justify-content:center;margin:0 auto 20px;gap:6px;width:max-content;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px;box-shadow:var(--shadow)">
+    <button class="tab active" data-tab="videos">ویدیوها</button>
+    <button class="tab" data-tab="tests">تست‌ها</button>
+    <button class="tab" data-tab="advisor">مشاور تحصیلی</button>
+  </nav>
+  <section id="viewVideos">
+  <div class="toolbar">
+    <button class="btn danger" id="clearAll" disabled>حذف همه ویدیوها</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="notice">ویدیوها فقط در حافظه همین صفحه نگه‌داری می‌شوند و با بستن یا بازخوانی صفحه پاک می‌شوند.</p>
+  </section>
+  <section id="viewTests" class="hidden">
+    <section id="home">
+      <div class="grid-sec" id="sections"></div>
+    </section>
+
+    <section id="test" class="hidden">
+      <div class="topbar">
+        <button class="btn" id="back">بازگشت</button>
+        <button class="btn" id="sheetBtn">پاسخنامه</button>
+        <strong id="secTitle"></strong>
+        <span id="prog"></span>
+      </div>
+      <div class="tcard" id="qbox"></div>
+      <div class="pager">
+        <button class="btn" id="prev">صفحه‌ی قبل</button>
+        <span id="pageInfo"></span>
+        <button class="btn" id="next">صفحه‌ی بعد</button>
+      </div>
+      <div style="text-align:center"><button class="btn primary" id="finish">پایان و نمایش پاسخنامه</button></div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="tcard">
+        <div class="score" id="scoreText"></div>
+        <p id="scoreDetail" style="text-align:center;color:var(--muted)"></p>
+      </div>
+      <div class="tcard" id="analysis" style="margin-bottom:14px"></div>
+      <div class="filters">
+        <button class="btn" data-f="all">همه‌ی سؤال‌ها</button>
+        <button class="btn" data-f="bad">فقط اشتباه‌ها</button>
+      </div>
+      <div class="tcard sheet"><table><thead><tr><th>#</th><th>سؤال</th><th>نوع</th><th>پاسخ شما</th><th>پاسخ درست</th><th>نتیجه</th><th>تحلیل</th></tr></thead><tbody id="sheetBody"></tbody></table></div>
+      <div style="text-align:center;margin-top:16px"><button class="btn" id="backToTest">بازگشت به آزمون</button>
+      <button class="btn primary" id="again">بازگشت به بخش‌ها</button></div>
+    </section>
+  </section>
+
+  <section id="viewAdvisor" class="hidden">
+    <div class="adv-wrap">
+      <div class="adv-profile">
+        <div class="adv-avatar" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="72" height="72">
+            <defs>
+              <radialGradient id="advG" cx=".32" cy=".28" r=".8">
+                <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+                <stop offset="35%" style="stop-color:var(--accent)"/>
+                <stop offset="100%" style="stop-color:var(--ok)"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="40" cy="74" rx="22" ry="4" fill="rgba(0,0,0,.25)"/>
+            <circle cx="40" cy="40" r="28" fill="url(#advG)"/>
+            <circle cx="40" cy="34" r="12" fill="#fff" opacity=".9"/>
+            <path d="M22 52 Q40 42 58 52 Q58 62 40 66 Q22 62 22 52Z" fill="#fff" opacity=".9"/>
+            <circle cx="35" cy="33" r="1.8" fill="var(--text)" opacity=".7"/>
+            <circle cx="45" cy="33" r="1.8" fill="var(--text)" opacity=".7"/>
+            <path d="M36 38 Q40 41 44 38" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <div>
+          <h2 class="adv-name">هیراد</h2>
+          <p class="adv-role">دوست و همراهت در انتخاب رشته، برنامه‌ریزی مطالعه و مسیر تحصیلی ✨</p>
+        </div>
+      </div>
+      <div class="adv-chat" id="advChat" role="log" aria-live="polite"></div>
+      <div class="adv-choices" id="advChoices"></div>
+      <div class="adv-input-row hidden" id="advInputRow">
+        <input type="text" id="advInput" class="adv-input" placeholder="اینجا بنویس..." maxlength="120" autocomplete="off"/>
+        <button class="btn primary" id="advSend">ارسال</button>
+      </div>
+      <div class="adv-actions">
+        <button class="btn" id="advRestart">شروع دوباره با هیراد 💬</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+
+const SECTIONS = [
+  {title:"هوش کلامی", desc:"تناسب واژگان، مترادف، متضاد، رمزگشایی"},
+  {title:"هوش ریاضی", desc:"الگوهای عددی، محاسبات و دنباله‌ها"},
+  {title:"هوش منطقی", desc:"استدلال، روابط و معماهای منطقی"},
+  {title:"هوش تصویری", desc:"ماتریس تصاویر، شکل متفاوت و تکمیل شکل"},
+  {title:"هوش فضایی", desc:"دوران، تا کردن کاغذ و تجسم سه‌بعدی"},
+  {title:"هوش هندسی", desc:"مساحت، محیط، تجزیه و ترکیب اشکال"},
+  {title:"هوش محاسباتی", desc:"ماشین اعداد، عملیات و روابط عددی"},
+  {title:"هوش فنی و مکانیکی", desc:"چرخ‌دنده، قرقره، تعادل و حرکت"},
+  {title:"خلاقیت", desc:"یافتن راه‌حل‌های غیرمعمول و الگوهای جدید"},
+  {title:"سرعت، دقت و تمرکز", desc:"پردازش سریع، دقت در جزئیات و حفظ توجه"}
+];
+
+// ---- Themes: colors AND visual style ----
+// Every theme changes more than colors: background pattern, card look, radius, font and weight.
+const THEMES = {
+  default: {name:"پیش‌فرض", swatch:["#f4f6fb","#2563eb"]},
+
+  ocean: {name:"اقیانوس", swatch:["#bae6fd","#0284c7"], vars:{
+    "--bg":"#bae6fd","--card":"#ffffff","--text":"#0c4a6e","--muted":"#3f7a92","--accent":"#0284c7",
+    "--accent-soft":"#d7f0f8","--ok":"#0d9488","--ok-soft":"#ccfbf1","--danger":"#e11d48",
+    "--border":"rgba(255,255,255,.7)","--drop":"rgba(255,255,255,.4)",
+    "--bg-image":"linear-gradient(180deg,#7dd3fc 0%,#e0f2fe 55%,#bae6fd 100%)",
+    "--card-bg":"rgba(255,255,255,.55)","--card-blur":"blur(12px)",
+    "--card-border":"1px solid rgba(255,255,255,.8)","--card-shadow":"0 8px 30px rgba(2,132,199,.18)",
+    "--radius":"26px","--num-radius":"50%","--pill-radius":"999px","--font":"'Vazirmatn',sans-serif"}},
+
+  sunset: {name:"غروب", swatch:["#fb923c","#fde047"], vars:{
+    "--bg":"#fff1e6","--card":"#ffffff","--text":"#7c2d12","--muted":"#9a6a55","--accent":"#ea580c",
+    "--accent-soft":"#ffe4d1","--ok":"#65a30d","--ok-soft":"#ecfccb","--danger":"#be123c",
+    "--border":"#fed7b8","--drop":"#fff9f4",
+    "--bg-image":"linear-gradient(160deg,#fb923c 0%,#fdba74 30%,#fde68a 70%,#fff1e6 100%)",
+    "--card-inset":"inset 5px 0 0 #ea580c",
+    "--card-shadow":"0 6px 18px rgba(234,88,12,.22)",
+    "--radius":"12px","--num-radius":"8px","--title-weight":"800","--font":"'Lalezar',sans-serif"}},
+
+  neon: {name:"نئون", swatch:["#14002b","#e879f9"], vars:{
+    "--bg":"#0f0220","--card":"#1d0a3a","--text":"#f5d0fe","--muted":"#b38fd1","--accent":"#e879f9",
+    "--accent-soft":"#3b0d5c","--ok":"#22d3ee","--ok-soft":"#083344","--danger":"#fb7185",
+    "--border":"#e879f9","--drop":"#250c45",
+    "--bg-image":"radial-gradient(circle at 20% 10%,#4a044e 0,transparent 40%),radial-gradient(circle at 80% 90%,#1e1b4b 0,transparent 45%)",
+    "--card-shadow":"0 0 0 1px #e879f9,0 0 22px rgba(232,121,249,.45)",
+    "--radius":"4px","--num-radius":"0","--title-weight":"800","--track":"1px",
+    "--card-border":"1px solid #e879f9","--font":"'Rakkas',sans-serif"}},
+
+  forest: {name:"جنگل", swatch:["#dcfce7","#15803d"], vars:{
+    "--bg":"#eefbf1","--card":"#ffffff","--text":"#14532d","--muted":"#5b7f66","--accent":"#15803d",
+    "--accent-soft":"#dcfce7","--ok":"#65a30d","--ok-soft":"#f0fdf4","--danger":"#b91c1c",
+    "--border":"#bbf7d0","--drop":"#f5fdf7",
+    "--bg-image":"radial-gradient(circle,#86efac 1.5px,transparent 2px) 0 0/26px 26px,linear-gradient(#eefbf1,#dcfce7)",
+    "--card-shadow":"0 3px 0 #86efac",
+    "--radius":"20px","--num-radius":"50% 50% 50% 0","--title-weight":"700","--font":"'Amiri',serif"}},
+
+  candy: {name:"شیرینی", swatch:["#fbcfe8","#db2777"], vars:{
+    "--bg":"#fdf2f8","--card":"#ffffff","--text":"#831843","--muted":"#a06684","--accent":"#db2777",
+    "--accent-soft":"#fce7f3","--ok":"#7c3aed","--ok-soft":"#ede9fe","--danger":"#be123c",
+    "--border":"#fbcfe8","--drop":"#fff5fb",
+    "--bg-image":"radial-gradient(circle,#f9a8d4 3px,transparent 3.5px) 0 0/34px 34px,#fdf2f8",
+    "--card-shadow":"0 10px 0 rgba(219,39,119,.12)",
+    "--radius":"30px","--num-radius":"999px","--title-weight":"900","--pill-radius":"999px","--font":"'Changa',sans-serif"}},
+
+  lavender: {name:"اسطوخودوس", swatch:["#ede9fe","#7c3aed"], vars:{
+    "--bg":"#f5f3ff","--card":"#ffffff","--text":"#3b0764","--muted":"#7c6a9a","--accent":"#7c3aed",
+    "--accent-soft":"#ede9fe","--ok":"#059669","--ok-soft":"#d1fae5","--danger":"#dc2626",
+    "--border":"#c4b5fd","--drop":"#faf8ff",
+    "--bg-image":"linear-gradient(135deg,#f5f3ff 0%,#e9e3ff 100%)",
+    "--card-border":"1px dashed #a78bfa",
+    "--card-shadow":"0 2px 8px rgba(124,58,237,.08)",
+    "--radius":"18px","--num-radius":"10px","--title-weight":"600","--font":"'Mirza',serif"}},
+
+  mint: {name:"نعنایی", swatch:["#ccfbf1","#0f9f8f"], vars:{
+    "--bg":"#ecfdf8","--card":"#ffffff","--text":"#134e4a","--muted":"#5f8f89","--accent":"#0f9f8f",
+    "--accent-soft":"#ccfbf1","--ok":"#16a34a","--ok-soft":"#dcfce7","--danger":"#e11d48",
+    "--border":"#0f9f8f","--drop":"#f3fffc",
+    "--card-shadow":"none","--card-border":"2px solid #0f9f8f",
+    "--radius":"6px","--num-radius":"6px","--title-weight":"800","--pill-radius":"6px","--font":"'Cairo',sans-serif"}},
+
+  cherry: {name:"گیلاس", swatch:["#fecdd3","#be123c"], vars:{
+    "--bg":"#fff1f2","--card":"#ffffff","--text":"#4c0519","--muted":"#9f6a78","--accent":"#be123c",
+    "--accent-soft":"#ffe4e6","--ok":"#15803d","--ok-soft":"#dcfce7","--danger":"#9f1239",
+    "--border":"#fecdd3","--drop":"#fff8f9",
+    "--bg-image":"linear-gradient(180deg,#fff1f2,#ffe4e6)",
+    "--card-inset":"inset 0 5px 0 #be123c",
+    "--card-shadow":"0 4px 14px rgba(190,18,60,.15)",
+    "--radius":"14px","--num-radius":"14px","--title-weight":"800","--font":"'Almarai',sans-serif"}},
+
+  desert: {name:"صحرا", swatch:["#fef3c7","#b45309"], vars:{
+    "--bg":"#fbf6ec","--card":"#fffdf8","--text":"#422006","--muted":"#8a7050","--accent":"#b45309",
+    "--accent-soft":"#fef3c7","--ok":"#4d7c0f","--ok-soft":"#ecfccb","--danger":"#b91c1c",
+    "--border":"#b45309","--drop":"#fdf8ee",
+    "--bg-image":"repeating-linear-gradient(90deg,rgba(180,83,9,.05) 0 2px,transparent 2px 10px)",
+    "--card-border":"3px double #d6b98c",
+    "--card-shadow":"none",
+    "--radius":"4px","--num-radius":"0","--title-weight":"700","--font":"'Noto Naskh Arabic',serif"}},
+
+  midnight: {name:"نیمه‌شب", swatch:["#1e293b","#38bdf8"], vars:{
+    "--bg":"#0f172a","--card":"#1e293b","--text":"#e2e8f0","--muted":"#94a3b8","--accent":"#38bdf8",
+    "--accent-soft":"#0c4a6e","--ok":"#34d399","--ok-soft":"#064e3b","--danger":"#fb7185",
+    "--border":"#334155","--drop":"#172338",
+    "--bg-image":"radial-gradient(ellipse at top,#1e3a5f 0,#0f172a 65%)",
+    "--card-bg":"rgba(30,41,59,.7)","--card-blur":"blur(8px)",
+    "--card-shadow":"0 10px 30px rgba(0,0,0,.45)",
+    "--radius":"22px","--num-radius":"50%","--title-weight":"600","--font":"'Kufam',sans-serif"}},
+
+  cyber: {name:"سایبر", swatch:["#052e16","#22ff88"], vars:{
+    "--bg":"#05070a","--card":"#0b1410","--text":"#c7f9dd","--muted":"#5f9c7c","--accent":"#22ff88",
+    "--accent-soft":"#052e16","--ok":"#22ff88","--ok-soft":"#052e16","--danger":"#ff4d6d",
+    "--border":"#14532d","--drop":"#0a1a12",
+    "--bg-image":"repeating-linear-gradient(0deg,rgba(34,255,136,.06) 0 1px,transparent 1px 3px)",
+    "--card-border":"1px solid #22ff88",
+    "--card-shadow":"0 0 16px rgba(34,255,136,.2)",
+    "--radius":"0","--num-radius":"0","--pill-radius":"0",
+    "--font":"'Reem Kufi',sans-serif","--title-weight":"700","--track":"2px"}},
+
+  storm: {name:"طوفان", swatch:["#334155","#94a3b8"], vars:{
+    "--bg":"#1e293b","--card":"#273449","--text":"#e2e8f0","--muted":"#94a3b8","--accent":"#94a3b8",
+    "--accent-soft":"#334155","--ok":"#38bdf8","--ok-soft":"#0c4a6e","--danger":"#f87171",
+    "--border":"#475569","--drop":"#2f3e55",
+    "--bg-image":"linear-gradient(170deg,#0f172a 0%,#334155 60%,#1e293b 100%)",
+    "--card-shadow":"0 4px 20px rgba(0,0,0,.4)",
+    "--radius":"10px","--num-radius":"10px","--title-weight":"700","--font":"'Tajawal',sans-serif"}},
+
+  spring: {name:"بهار", swatch:["#fef9c3","#65a30d"], vars:{
+    "--bg":"#fefce8","--card":"#ffffff","--text":"#365314","--muted":"#6b8e3d","--accent":"#65a30d",
+    "--accent-soft":"#ecfccb","--ok":"#16a34a","--ok-soft":"#dcfce7","--danger":"#dc2626",
+    "--border":"#d9f99d","--drop":"#f7fee7",
+    "--bg-image":"radial-gradient(circle,#fde047 4px,transparent 5px) 0 0/60px 60px,radial-gradient(circle,#fbcfe8 3px,transparent 4px) 30px 30px/60px 60px,#fefce8",
+    "--card-shadow":"0 4px 12px rgba(101,163,13,.15)",
+    "--radius":"18px","--num-radius":"50%","--title-weight":"700","--font":"'Readex Pro',sans-serif"}},
+
+  galaxy: {name:"کهکشان", swatch:["#1e1b4b","#818cf8"], vars:{
+    "--bg":"#0c0a24","--card":"#1a1640","--text":"#e0e7ff","--muted":"#a5b4fc","--accent":"#818cf8",
+    "--accent-soft":"#2e2a6b","--ok":"#5eead4","--ok-soft":"#134e4a","--danger":"#fda4af",
+    "--border":"#3730a3","--drop":"#211c4d",
+    "--bg-image":"radial-gradient(circle,#fff 1px,transparent 1.5px) 0 0/40px 40px,radial-gradient(ellipse at 70% 20%,#4c1d95 0,transparent 50%),#0c0a24",
+    "--card-bg":"rgba(26,22,64,.75)","--card-blur":"blur(10px)",
+    "--card-shadow":"0 0 24px rgba(129,140,248,.3)",
+    "--radius":"20px","--num-radius":"50%","--title-weight":"600","--font":"'IBM Plex Sans Arabic',sans-serif"}},
+
+  vintage: {name:"کاغذ قدیمی", swatch:["#f5e6c8","#7c4a1e"], vars:{
+    "--bg":"#f3e5c4","--card":"#fbf1da","--text":"#4a2c12","--muted":"#8b6b4a","--accent":"#7c4a1e",
+    "--accent-soft":"#ecdcb5","--ok":"#4d6b2a","--ok-soft":"#e3edd0","--danger":"#9b2c1f",
+    "--border":"#a67c52","--drop":"#f8ecd0",
+    "--bg-image":"radial-gradient(ellipse at center,transparent 60%,rgba(120,80,30,.25) 100%),#f3e5c4",
+    "--card-border":"2px ridge #a67c52",
+    "--card-shadow":"3px 3px 0 rgba(122,74,30,.25)",
+    "--radius":"2px","--num-radius":"2px","--title-weight":"700","--font":"'Harmattan',sans-serif"}},
+
+  lemon: {name:"لیمو", swatch:["#fde047","#111827"], vars:{
+    "--bg":"#fef08a","--card":"#ffffff","--text":"#111827","--muted":"#374151","--accent":"#111827",
+    "--accent-soft":"#fde047","--ok":"#15803d","--ok-soft":"#bbf7d0","--danger":"#b91c1c",
+    "--border":"#111827","--drop":"#fefce8",
+    "--card-border":"3px solid #111827",
+    "--card-shadow":"6px 6px 0 #111827",
+    "--radius":"0","--num-radius":"0","--title-weight":"900","--font":"'Lemonada',sans-serif"}},
+
+  mosaic: {name:"موزاییک", swatch:["#1d4ed8","#f1f5f9"], vars:{
+    "--bg":"#e2e8f0","--card":"#ffffff","--text":"#0f172a","--muted":"#475569","--accent":"#1d4ed8",
+    "--accent-soft":"#dbeafe","--ok":"#047857","--ok-soft":"#d1fae5","--danger":"#b91c1c",
+    "--border":"#1d4ed8","--drop":"#eff6ff",
+    "--bg-image":"repeating-conic-gradient(#cbd5e1 0% 25%,#f1f5f9 0% 50%) 0 0/36px 36px",
+    "--card-border":"2px solid #1d4ed8",
+    "--card-shadow":"0 0 0 4px #f1f5f9",
+    "--radius":"0","--num-radius":"0","--title-weight":"700","--font":"'Markazi Text',serif"}},
+
+  calligraphy: {name:"خوشنویس", swatch:["#0a0a0a","#d4af37"], vars:{
+    "--bg":"#0a0a0a","--card":"#141414","--text":"#f5f0e1","--muted":"#a8a08a","--accent":"#d4af37",
+    "--accent-soft":"#2a2410","--ok":"#d4af37","--ok-soft":"#2a2410","--danger":"#e26b5b",
+    "--border":"#3a3322","--drop":"#1a1808",
+    "--card-border":"1px solid #d4af37",
+    "--card-shadow":"inset 0 0 0 4px #141414,inset 0 0 0 5px #3a3322",
+    "--radius":"2px","--num-radius":"2px","--title-weight":"700","--font":"'Aref Ruqaa',serif"}},
+
+  scroll: {name:"طومار", swatch:["#f5e6b8","#b8860b"], vars:{
+    "--bg":"#f7efd9","--card":"#fffaf0","--text":"#3d2b1f","--muted":"#8a6d4b","--accent":"#b8860b",
+    "--accent-soft":"#f5e6b8","--ok":"#6b8e23","--ok-soft":"#eef5d8","--danger":"#a0302a",
+    "--border":"#c9a24a","--drop":"#fdf6e3",
+    "--bg-image":"linear-gradient(90deg,rgba(184,134,11,.12),transparent 8%,transparent 92%,rgba(184,134,11,.12)),#f7efd9",
+    "--card-border":"1px solid #c9a24a",
+    "--card-inset":"inset 0 0 0 3px #fffaf0,inset 0 0 0 4px #c9a24a",
+    "--card-shadow":"0 2px 8px rgba(120,80,20,.15)",
+    "--radius":"6px","--num-radius":"50%","--title-weight":"700","--font":"'Katibeh',serif"}},
+
+  festival: {name:"جشن", swatch:["#f43f5e","#facc15"], vars:{
+    "--bg":"#fdf4ff","--card":"#ffffff","--text":"#1e1b4b","--muted":"#6d28d9","--accent":"#f43f5e",
+    "--accent-soft":"#ffe4e6","--ok":"#16a34a","--ok-soft":"#dcfce7","--danger":"#be123c",
+    "--border":"#facc15","--drop":"#fffbeb",
+    "--bg-image":"linear-gradient(135deg,#fdf4ff 0%,#fef9c3 50%,#cffafe 100%)",
+    "--card-inset":"inset 0 6px 0 #f43f5e",
+    "--card-shadow":"0 6px 0 #facc15",
+    "--radius":"20px","--num-radius":"12px","--title-weight":"400","--font":"'Jomhuria',sans-serif"}},
+
+  fire: {name:"آتش", swatch:["#7f1d1d","#f97316"], vars:{
+    "--bg":"#1c0a05","--card":"#2a1009","--text":"#fed7aa","--muted":"#fb923c","--accent":"#f97316",
+    "--accent-soft":"#431407","--ok":"#facc15","--ok-soft":"#422006","--danger":"#ef4444",
+    "--border":"#7c2d12","--drop":"#33140a",
+    "--bg-image":"radial-gradient(ellipse at bottom,#7f1d1d 0,#1c0a05 60%)",
+    "--card-shadow":"0 0 22px rgba(249,115,22,.35)",
+    "--card-border":"1px solid #9a3412",
+    "--radius":"10px","--num-radius":"10px","--title-weight":"700","--font":"'El Messiri',sans-serif"}},
+
+  cafe: {name:"کافه", swatch:["#d6b89a","#5b3a1e"], vars:{
+    "--bg":"#f3e9de","--card":"#fffaf5","--text":"#3b2416","--muted":"#8c6e58","--accent":"#5b3a1e",
+    "--accent-soft":"#ead9c6","--ok":"#4d7c4a","--ok-soft":"#e2f0df","--danger":"#a33a2b",
+    "--border":"#d9c2a7","--drop":"#faf3ea",
+    "--bg-image":"linear-gradient(160deg,#f3e9de 0%,#e7d3bc 100%)",
+    "--card-shadow":"0 4px 14px rgba(91,58,30,.14)",
+    "--radius":"14px","--num-radius":"12px","--title-weight":"700","--font":"'Alexandria',sans-serif"}},
+
+  nastaliq: {name:"نستعلیق", swatch:["#e6f2ef","#0f766e"], vars:{
+    "--bg":"#eef6f3","--card":"#ffffff","--text":"#134e4a","--muted":"#5b7f7a","--accent":"#0f766e",
+    "--accent-soft":"#ccebe5","--ok":"#b45309","--ok-soft":"#fef3c7","--danger":"#b91c1c",
+    "--border":"#b7dcd4","--drop":"#f6fbf9",
+    "--bg-image":"linear-gradient(180deg,#eef6f3,#dcefe9)",
+    "--card-inset":"inset 0 3px 0 #c9a24a",
+    "--card-shadow":"0 4px 12px rgba(15,118,110,.12)",
+    "--radius":"8px","--num-radius":"8px","--title-weight":"700","--font":"'Noto Nastaliq Urdu',serif"}},
+
+  zain: {name:"زین", swatch:["#dbeafe","#3b82f6"], vars:{
+    "--bg":"#eff6ff","--card":"#ffffff","--text":"#1e3a8a","--muted":"#64748b","--accent":"#3b82f6",
+    "--accent-soft":"#dbeafe","--ok":"#10b981","--ok-soft":"#d1fae5","--danger":"#f43f5e",
+    "--border":"#bfdbfe","--drop":"#f8fbff",
+    "--bg-image":"radial-gradient(circle at 15% 20%,#bfdbfe 0,transparent 35%),radial-gradient(circle at 85% 80%,#c7d2fe 0,transparent 35%),#eff6ff",
+    "--card-shadow":"0 10px 24px rgba(59,130,246,.15)",
+    "--radius":"28px","--num-radius":"50%","--title-weight":"800","--font":"'Zain',sans-serif"}},
+
+  marhey: {name:"مرحی", swatch:["#f5d0d8","#9d4e6b"], vars:{
+    "--bg":"#f8ecef","--card":"#fffafb","--text":"#4a1d31","--muted":"#8f6378","--accent":"#9d4e6b",
+    "--accent-soft":"#f2dbe3","--ok":"#6d8a5a","--ok-soft":"#e9f1e3","--danger":"#b4253b",
+    "--border":"#e8c2cf","--drop":"#fdf5f7",
+    "--bg-image":"repeating-linear-gradient(45deg,rgba(157,78,107,.05) 0 2px,transparent 2px 12px),#f8ecef",
+    "--card-border":"1px dashed #d6a3b6",
+    "--card-shadow":"0 3px 10px rgba(157,78,107,.12)",
+    "--radius":"16px","--num-radius":"16px","--title-weight":"700","--font":"'Marhey',sans-serif"}},
+
+  vibes: {name:"وایبز", swatch:["#fef08a","#7c3aed"], vars:{
+    "--bg":"#fef9c3","--card":"#ffffff","--text":"#2e1065","--muted":"#6b5a9a","--accent":"#7c3aed",
+    "--accent-soft":"#ede9fe","--ok":"#059669","--ok-soft":"#d1fae5","--danger":"#e11d48",
+    "--border":"#c4b5fd","--drop":"#faf7ff",
+    "--bg-image":"linear-gradient(120deg,#fef9c3 0%,#fde68a 45%,#fbcfe8 100%)",
+    "--card-shadow":"5px 5px 0 #7c3aed",
+    "--radius":"24px","--num-radius":"24px","--title-weight":"400","--font":"'Vibes',cursive"}},
+
+  dubai: {name:"دبی", swatch:["#0b1f3a","#f5b942"], vars:{
+    "--bg":"#0b1f3a","--card":"#13294b","--text":"#f8fafc","--muted":"#9fb3cf","--accent":"#f5b942",
+    "--accent-soft":"#2b3d5c","--ok":"#34d399","--ok-soft":"#064e3b","--danger":"#f87171",
+    "--border":"#22406b","--drop":"#183255",
+    "--bg-image":"linear-gradient(180deg,#0b1f3a 0%,#132c52 100%)",
+    "--card-inset":"inset 0 2px 0 #f5b942",
+    "--card-shadow":"0 10px 30px rgba(0,0,0,.35)",
+    "--radius":"12px","--num-radius":"12px","--title-weight":"700","--font":"'Dubai',sans-serif"}},
+
+  fustat: {name:"فوستات", swatch:["#f5f5f5","#dc2626"], vars:{
+    "--bg":"#f5f5f5","--card":"#ffffff","--text":"#171717","--muted":"#737373","--accent":"#dc2626",
+    "--accent-soft":"#fee2e2","--ok":"#171717","--ok-soft":"#e5e5e5","--danger":"#dc2626",
+    "--border":"#d4d4d4","--drop":"#fafafa",
+    "--card-shadow":"none",
+    "--card-border":"1px solid #d4d4d4",
+    "--radius":"4px","--num-radius":"4px","--title-weight":"800","--font":"'Fustat',sans-serif"}},
+
+  mada: {name:"مادا", swatch:["#ccfbf1","#0d9488"], vars:{
+    "--bg":"#f0fdfa","--card":"rgba(255,255,255,.7)","--text":"#134e4a","--muted":"#5e8a85","--accent":"#0d9488",
+    "--accent-soft":"#ccfbf1","--ok":"#15803d","--ok-soft":"#dcfce7","--danger":"#dc2626",
+    "--border":"rgba(13,148,136,.25)","--drop":"rgba(255,255,255,.5)",
+    "--bg-image":"radial-gradient(circle at top left,#99f6e4 0,transparent 40%),radial-gradient(circle at bottom right,#a7f3d0 0,transparent 40%),#f0fdfa",
+    "--card-bg":"rgba(255,255,255,.7)","--card-blur":"blur(8px)",
+    "--card-border":"1px solid rgba(255,255,255,.9)",
+    "--card-shadow":"0 8px 24px rgba(13,148,136,.15)",
+    "--radius":"20px","--num-radius":"12px","--title-weight":"700","--font":"'Mada',sans-serif"}},
+
+  ruwudu: {name:"روودو", swatch:["#4a0e2e","#e11d74"], vars:{
+    "--bg":"#2a0a1c","--card":"#3b1027","--text":"#fbe7f0","--muted":"#c98fae","--accent":"#e11d74",
+    "--accent-soft":"#5a1a3c","--ok":"#86efac","--ok-soft":"#14532d","--danger":"#fb7185",
+    "--border":"#6b2a4f","--drop":"#4a1534",
+    "--bg-image":"radial-gradient(ellipse at top,#5a1a3c 0,#2a0a1c 70%)",
+    "--card-shadow":"0 12px 28px rgba(0,0,0,.4)",
+    "--card-inset":"inset 0 0 0 1px rgba(225,29,116,.35)",
+    "--radius":"6px","--num-radius":"6px","--title-weight":"700","--font":"'Ruwudu',serif"}},
+
+  baloo: {name:"بالو بهاری", swatch:["#fed7aa","#0284c7"], vars:{
+    "--bg":"#fff7ed","--card":"#ffffff","--text":"#0c4a6e","--muted":"#6b7b8c","--accent":"#0284c7",
+    "--accent-soft":"#e0f2fe","--ok":"#f97316","--ok-soft":"#ffedd5","--danger":"#dc2626",
+    "--border":"#fdba74","--drop":"#fffbf5",
+    "--bg-image":"radial-gradient(circle,#fdba74 3px,transparent 4px) 0 0/44px 44px,#fff7ed",
+    "--card-shadow":"0 8px 0 #fdba74",
+    "--radius":"22px","--num-radius":"50%","--title-weight":"700","--font":"'Baloo Bhaijaan 2',sans-serif"}}
+};
+
+// Every style variable a theme may set; cleared before applying another theme.
+const VAR_KEYS = ["--bg","--card","--text","--muted","--accent","--accent-soft","--ok","--ok-soft","--danger",
+  "--border","--drop","--shadow","--bg-image","--font","--title-weight","--track","--radius","--card-bg",
+  "--card-border","--card-shadow","--card-inset","--card-blur","--num-radius","--pill-radius"];
+
+const root = document.documentElement;
+const themesBox = document.getElementById("themes");
+const themeButtons = {};
+
+
+
+function applyTheme(key){
+  const t = THEMES[key];
+  VAR_KEYS.forEach(v => root.style.removeProperty(v));
+  root.removeAttribute("data-palette");
+  if(t.vars){
+    root.setAttribute("data-palette", key);
+    Object.entries(t.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+  }
+  Object.entries(themeButtons).forEach(([k, b]) => b.classList.toggle("active", k === key));
+}
+
+Object.entries(THEMES).forEach(([key, t]) => {
+  const b = document.createElement("button");
+  b.className = "theme-btn";
+  b.innerHTML = `<span class="dot" style="background:linear-gradient(135deg,${t.swatch[0]} 50%,${t.swatch[1]} 50%)"></span>${t.name}`;
+  b.onclick = () => applyTheme(key);
+  themesBox.appendChild(b);
+  themeButtons[key] = b;
+});
+
+// ---- Video sections ----
+const MAX_MB = 2048;
+// Videos are kept in memory only (no browser storage).
+const videos = {};
+const cards = [];
+
+const grid = document.getElementById("grid");
+const doneCount = document.getElementById("doneCount");
+const progress = document.getElementById("progress");
+const clearAll = document.getElementById("clearAll");
+
+function fmtSize(bytes){
+  if(bytes < 1024*1024) return Math.max(1, Math.round(bytes/1024)) + " KB";
+  return (bytes/1024/1024).toFixed(1) + " MB";
+}
+
+function setVideo(i, file){
+  if(!file.type.startsWith("video/")){
+    cards[i].error.textContent = "فقط فایل ویدیویی مجاز است.";
+    return;
+  }
+  if(file.size > MAX_MB*1024*1024){
+    cards[i].error.textContent = `حجم فایل بیشتر از ${MAX_MB} مگابایت است.`;
+    return;
+  }
+  cards[i].error.textContent = "";
+  if(videos[i]) URL.revokeObjectURL(videos[i].url);
+  videos[i] = {url: URL.createObjectURL(file), name: file.name, size: file.size};
+  render(i);
+}
+
+function removeVideo(i){
+  if(videos[i]) URL.revokeObjectURL(videos[i].url);
+  delete videos[i];
+  cards[i].error.textContent = "";
+  cards[i].video.removeAttribute("src");
+  cards[i].video.load();
+  render(i);
+}
+
+function render(i){
+  const c = cards[i];
+  const v = videos[i];
+  c.el.classList.toggle("done", !!v);
+  c.badge.textContent = v ? "آپلودشده" : "خالی";
+  if(v){
+    c.video.src = v.url;
+    c.fname.textContent = v.name;
+    c.fname.title = v.name;
+    c.size.textContent = fmtSize(v.size);
+  }
+  updateSummary();
+}
+
+function updateSummary(){
+  const n = Object.keys(videos).length;
+  doneCount.textContent = n.toLocaleString("fa-IR");
+  progress.style.width = (n/SECTIONS.length*100) + "%";
+  clearAll.disabled = n === 0;
+}
+
+// Completely new 3D icon shapes — different geometry per section.
+// Colors follow theme CSS variables (--accent / --ok).
+function sym(i){
+  const id = "g" + i, sh = "gs" + i;
+  const f = `url(#${id})`, s = `url(#${sh})`;
+  const defs = `<defs>
+    <radialGradient id="${id}" cx="0.30" cy="0.24" r="0.80">
+      <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="18%" style="stop-color:var(--accent)" stop-opacity="0.98"/>
+      <stop offset="58%" style="stop-color:var(--accent)"/>
+      <stop offset="100%" style="stop-color:var(--ok)"/>
+    </radialGradient>
+    <linearGradient id="${sh}" x1="0.08" y1="0.02" x2="0.95" y2="0.98">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#000" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.30"/>
+    </linearGradient>
+  </defs>`;
+  const ground = `<ellipse cx="32" cy="61.5" rx="20" ry="3.5" fill="rgba(0,0,0,0.30)"/>`;
+  const gloss = `<ellipse cx="21" cy="15" rx="11" ry="5.5" fill="#fff" opacity="0.40" transform="rotate(-30 21 15)"/>`;
+  let body = "";
+  switch(i){
+    case 0: // verbal — open book with pages
+      body = `
+        <path d="M8 14 L32 8 L32 52 L8 48 Z" fill="${f}"/><path d="M8 14 L32 8 L32 52 L8 48 Z" fill="${s}"/>
+        <path d="M56 14 L32 8 L32 52 L56 48 Z" fill="${f}" opacity="0.85"/><path d="M56 14 L32 8 L32 52 L56 48 Z" fill="${s}" opacity="0.5"/>
+        <path d="M12 20 L28 16" stroke="#fff" stroke-width="1.8" opacity="0.45" stroke-linecap="round"/>
+        <path d="M12 28 L28 24" stroke="#fff" stroke-width="1.8" opacity="0.35" stroke-linecap="round"/>
+        <path d="M12 36 L28 32" stroke="#fff" stroke-width="1.8" opacity="0.25" stroke-linecap="round"/>
+        <path d="M36 16 L52 20" stroke="#fff" stroke-width="1.8" opacity="0.35" stroke-linecap="round"/>
+        <path d="M36 24 L52 28" stroke="#fff" stroke-width="1.8" opacity="0.25" stroke-linecap="round"/>
+        <path d="M32 8 L32 52" stroke="#000" stroke-width="1.2" opacity="0.15"/>`;
+      break;
+    case 1: // math — abacus / number blocks stack
+      body = `
+        <rect x="10" y="42" width="44" height="10" rx="3" fill="${f}"/><rect x="10" y="42" width="44" height="10" rx="3" fill="${s}"/>
+        <rect x="14" y="28" width="14" height="12" rx="3" fill="${f}"/><rect x="14" y="28" width="14" height="12" rx="3" fill="${s}"/>
+        <rect x="36" y="28" width="14" height="12" rx="3" fill="${f}" opacity="0.9"/><rect x="36" y="28" width="14" height="12" rx="3" fill="${s}" opacity="0.5"/>
+        <rect x="22" y="12" width="20" height="14" rx="3" fill="${f}"/><rect x="22" y="12" width="20" height="14" rx="3" fill="${s}"/>
+        <text x="29" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">123</text>
+        <circle cx="21" cy="34" r="2.5" fill="#fff" opacity="0.8"/><circle cx="43" cy="34" r="2.5" fill="#fff" opacity="0.7"/>`;
+      break;
+    case 2: // logic — interlocking puzzle piece
+      body = `
+        <path d="M14 18
+          h12 a6 6 0 0 1 6 -6 a6 6 0 0 1 6 6 h12
+          v12 a6 6 0 0 0 6 6 a6 6 0 0 0 -6 6 v12
+          h-12 a6 6 0 0 1 -6 6 a6 6 0 0 1 -6 -6 h-12
+          v-12 a6 6 0 0 0 -6 -6 a6 6 0 0 0 6 -6 z" fill="${f}"/>
+        <path d="M14 18
+          h12 a6 6 0 0 1 6 -6 a6 6 0 0 1 6 6 h12
+          v12 a6 6 0 0 0 6 6 a6 6 0 0 0 -6 6 v12
+          h-12 a6 6 0 0 1 -6 6 a6 6 0 0 1 -6 -6 h-12
+          v-12 a6 6 0 0 0 -6 -6 a6 6 0 0 0 6 -6 z" fill="${s}"/>
+        <circle cx="32" cy="32" r="5" fill="#fff" opacity="0.35"/>`;
+      break;
+    case 3: // visual — eye with iris
+      body = `
+        <ellipse cx="32" cy="32" rx="28" ry="18" fill="${f}"/><ellipse cx="32" cy="32" rx="28" ry="18" fill="${s}"/>
+        <circle cx="32" cy="32" r="12" fill="#fff" opacity="0.95"/>
+        <circle cx="32" cy="32" r="7" fill="${f}"/>
+        <circle cx="32" cy="32" r="7" fill="${s}" opacity="0.4"/>
+        <circle cx="32" cy="32" r="3" fill="#fff"/>
+        <ellipse cx="28" cy="28" rx="3" ry="2" fill="#fff" opacity="0.5"/>`;
+      break;
+    case 4: // spatial — stacked 3D boxes / shelves
+      body = `
+        <path d="M8 40 L32 28 L56 40 L32 52 Z" fill="${f}" opacity="0.7"/><path d="M8 40 L32 28 L56 40 L32 52 Z" fill="${s}" opacity="0.4"/>
+        <path d="M12 28 L32 18 L52 28 L32 38 Z" fill="${f}"/><path d="M12 28 L32 18 L52 28 L32 38 Z" fill="${s}"/>
+        <path d="M16 16 L32 8 L48 16 L32 24 Z" fill="#fff" opacity="0.88"/>
+        <path d="M16 16 L32 8 L32 24 L16 16" fill="#fff" opacity="0.25"/>`;
+      break;
+    case 5: // geometry — hexagon prism / honeycomb
+      body = `
+        <path d="M32 6 L52 17 L52 39 L32 50 L12 39 L12 17 Z" fill="${f}"/>
+        <path d="M32 6 L52 17 L52 39 L32 50 L12 39 L12 17 Z" fill="${s}"/>
+        <path d="M32 6 L52 17 L32 28 L12 17 Z" fill="#fff" opacity="0.30"/>
+        <path d="M32 28 L52 17 L52 39 L32 50 Z" fill="#000" opacity="0.12"/>
+        <path d="M32 18 L40 23 L40 33 L32 38 L24 33 L24 23 Z" fill="#fff" opacity="0.2"/>`;
+      break;
+    case 6: // computation — circuit chip
+      body = `
+        <rect x="14" y="14" width="36" height="36" rx="6" fill="${f}"/><rect x="14" y="14" width="36" height="36" rx="6" fill="${s}"/>
+        <rect x="22" y="22" width="20" height="20" rx="3" fill="#fff" opacity="0.88"/>
+        <rect x="26" y="26" width="12" height="12" rx="2" fill="${f}" opacity="0.7"/>
+        <!-- pins -->
+        <rect x="8" y="20" width="6" height="3" rx="1" fill="${f}"/><rect x="8" y="28" width="6" height="3" rx="1" fill="${f}"/><rect x="8" y="36" width="6" height="3" rx="1" fill="${f}"/>
+        <rect x="50" y="20" width="6" height="3" rx="1" fill="${f}"/><rect x="50" y="28" width="6" height="3" rx="1" fill="${f}"/><rect x="50" y="36" width="6" height="3" rx="1" fill="${f}"/>
+        <rect x="20" y="8" width="3" height="6" rx="1" fill="${f}"/><rect x="30" y="8" width="3" height="6" rx="1" fill="${f}"/><rect x="40" y="8" width="3" height="6" rx="1" fill="${f}"/>
+        <rect x="20" y="50" width="3" height="6" rx="1" fill="${f}"/><rect x="30" y="50" width="3" height="6" rx="1" fill="${f}"/><rect x="40" y="50" width="3" height="6" rx="1" fill="${f}"/>`;
+      break;
+    case 7: // mechanical — wrench + nut
+      body = `
+        <circle cx="42" cy="22" r="12" fill="none" stroke="${f}" stroke-width="7"/>
+        <circle cx="42" cy="22" r="12" fill="none" stroke="${s}" stroke-width="7" opacity="0.5"/>
+        <circle cx="42" cy="22" r="5" fill="#fff" opacity="0.85"/>
+        <path d="M34 30 L16 50 a5 5 0 0 0 7 7 L42 38" fill="${f}"/><path d="M34 30 L16 50 a5 5 0 0 0 7 7 L42 38" fill="${s}"/>
+        <rect x="18" y="48" width="10" height="6" rx="2" transform="rotate(-45 23 51)" fill="#fff" opacity="0.4"/>`;
+      break;
+    case 8: // creativity — star / spark burst
+      body = `
+        <path d="M32 4 L38 24 L58 24 L42 36 L48 56 L32 44 L16 56 L22 36 L6 24 L26 24 Z" fill="${f}"/>
+        <path d="M32 4 L38 24 L58 24 L42 36 L48 56 L32 44 L16 56 L22 36 L6 24 L26 24 Z" fill="${s}"/>
+        <path d="M32 4 L38 24 L32 28 L26 24 Z" fill="#fff" opacity="0.35"/>
+        <circle cx="32" cy="30" r="6" fill="#fff" opacity="0.25"/>`;
+      break;
+    case 9: // speed/focus — stopwatch / chronometer
+      body = `
+        <circle cx="32" cy="34" r="24" fill="${f}"/><circle cx="32" cy="34" r="24" fill="${s}"/>
+        <circle cx="32" cy="34" r="18" fill="#fff" opacity="0.92"/>
+        <circle cx="32" cy="34" r="14" fill="${f}" opacity="0.15"/>
+        <!-- hands -->
+        <line x1="32" y1="34" x2="32" y2="22" stroke="${f}" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="32" y1="34" x2="42" y2="38" stroke="${f}" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="32" cy="34" r="3" fill="${f}"/>
+        <!-- top button -->
+        <rect x="28" y="6" width="8" height="6" rx="2" fill="${f}"/><rect x="28" y="6" width="8" height="6" rx="2" fill="${s}"/>
+        <path d="M22 12 Q32 4 42 12" fill="none" stroke="${f}" stroke-width="3" stroke-linecap="round"/>`;
+      break;
+  }
+  return `<svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">${defs}${ground}${body}${gloss}</svg>`;
+}
+
+SECTIONS.forEach((s, i) => {
+  const el = document.createElement("article");
+  el.className = "card";
+  el.innerHTML = `
+    <div class="head">
+      <div class="sym">${sym(i)}</div>
+      <div class="head-text">
+        <h2>${s.title}</h2>
+        <p class="desc">${s.desc}</p>
+      </div>
+      <span class="badge">خالی</span>
+    </div>
+    <label class="drop" tabindex="0">
+      <span class="t">انتخاب یا کشیدن ویدیو</span>
+      <small>MP4 و WebM · حداکثر ${MAX_MB} مگابایت</small>
+      <input type="file" accept="video/*">
+    </label>
+    <div class="error" role="alert"></div>
+    <div class="preview">
+      <video controls preload="metadata"></video>
+      <div class="meta">
+        <span class="fname"></span>
+        <div class="actions">
+          <span class="size" style="align-self:center"></span>
+          <button class="btn replace">تعویض</button>
+          <button class="btn danger remove">حذف</button>
+        </div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(el);
+
+  const c = {
+    el,
+    badge: el.querySelector(".badge"),
+    drop: el.querySelector(".drop"),
+    input: el.querySelector("input"),
+    error: el.querySelector(".error"),
+    video: el.querySelector("video"),
+    fname: el.querySelector(".fname"),
+    size: el.querySelector(".size")
+  };
+  cards.push(c);
+
+  c.input.addEventListener("change", e => {
+    if(e.target.files[0]) setVideo(i, e.target.files[0]);
+    c.input.value = "";
+  });
+
+  c.drop.addEventListener("keydown", e => {
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); c.input.click(); }
+  });
+
+  ["dragenter","dragover"].forEach(ev => c.drop.addEventListener(ev, e => {
+    e.preventDefault(); c.drop.classList.add("over");
+  }));
+  ["dragleave","drop"].forEach(ev => c.drop.addEventListener(ev, e => {
+    e.preventDefault(); c.drop.classList.remove("over");
+  }));
+  c.drop.addEventListener("drop", e => {
+    const f = e.dataTransfer.files[0];
+    if(f) setVideo(i, f);
+  });
+
+  el.querySelector(".replace").onclick = () => c.input.click();
+  el.querySelector(".remove").onclick = () => removeVideo(i);
+});
+
+clearAll.onclick = () => {
+  if(!confirm("همه ویدیوها حذف شوند؟")) return;
+  Object.keys(videos).forEach(k => removeVideo(Number(k)));
+};
+
+applyTheme("default");
+updateSummary();
+
+// ================= Tabs =================
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => showTab(t.dataset.tab));
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  document.getElementById("viewVideos").classList.toggle("hidden", name !== "videos");
+  document.getElementById("viewTests").classList.toggle("hidden", name !== "tests");
+  document.getElementById("viewAdvisor").classList.toggle("hidden", name !== "advisor");
+  if(name === "advisor" && !advStarted) advStart();
+  window.scrollTo(0,0);
+}
+
+
+// ================= Tests: helpers =================
+const FA = s => String(s).replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick = (R,a) => a[Math.floor(R()*a.length)];
+const ri = (R,a,b) => a + Math.floor(R()*(b-a+1));
+const shuffle = (R,a) => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+// One correct option plus three distinct distractors, shuffled. meta = {sub, exp}.
+function mkQ(R, html, correct, dis, meta){
+  const u = [...new Set(dis.filter(d => d !== correct))];
+  if(u.length < 3) return null;
+  const opts = shuffle(R, [correct, ...u.slice(0,3)]);
+  const m = meta || {};
+  return {html, opts, ans: opts.indexOf(correct), key: html + "||" + correct, sub: m.sub || "عمومی", exp: m.exp || ""};
+}
+
+// ================= Tests: generators =================
+const ANT = [["زیاد","کم"],["بلند","کوتاه"],["تند","کند"],["گرم","سرد"],["روشن","تاریک"],["شاد","غمگین"],["سخت","آسان"],["پر","خالی"],["نزدیک","دور"],["باز","بسته"],["تمیز","کثیف"],["زنده","مرده"],["ساده","پیچیده"],["قوی","ضعیف"],["سبک","سنگین"],["خوب","بد"],["تازه","کهنه"],["آرام","پرسروصدا"],["موافق","مخالف"],["صعود","نزول"],["آغاز","پایان"],["سریع","آهسته"],["پیر","جوان"],["درست","غلط"],["راست","کج"],["دوست","دشمن"],["سیر","گرسنه"],["مهربان","بی‌رحم"],["شیرین","تلخ"],["بیدار","خواب"]];
+const SYN = [["زیبا","قشنگ"],["دانا","باهوش"],["شتاب","عجله"],["خانه","منزل"],["ترس","هراس"],["سخن","گفتار"],["کوشش","تلاش"],["یار","همراه"],["بزرگ","عظیم"],["نیرو","توان"],["گمان","پندار"],["یاد","خاطره"],["راه","مسیر"],["خوشحال","شاد"],["بیشه","جنگل"],["دفتر","کتاب"],["کار","عمل"],["سرد","خنک"]];
+
+function genVerbal(R){
+  const ant = R() < .5, rel = ant ? ANT : SYN, other = ant ? SYN : ANT;
+  const name = ant ? "متضاد" : "هم‌معنی";
+  if(R() < .5){
+    const p = pick(R, rel), w = p[0], c = p[1];
+    const dis = shuffle(R, other.map(x=>x[1]).concat(other.map(x=>x[0]))).filter(x => x !== c && x !== w);
+    const exp = ant
+      ? `گام ۱: معنی «${w}» را در ذهنت بیاور.<br>گام ۲: دنبال کلمه‌ای بگرد که برعکس «${w}» باشد.<br>گام ۳: «${c}» برعکس «${w}» است. پس جواب «${c}» است.`
+      : `گام ۱: معنی «${w}» را در ذهنت بیاور.<br>گام ۲: دنبال کلمه‌ای بگرد که همان معنی را بدهد.<br>گام ۳: «${c}» همان معنی «${w}» را دارد. پس جواب «${c}» است.`;
+    return mkQ(R, `«${w}» با کدام واژه ${name} است؟`, c, dis, {sub: name, exp});
+  }
+  const a = pick(R, rel), b = pick(R, rel);
+  if(a === b) return null;
+  const dis = shuffle(R, rel.map(x=>x[1]).concat(other.map(x=>x[1]))).filter(x => x !== b[1] && x !== a[0] && x !== b[0]);
+  const exp = `گام ۱: ببین «${a[0]}» و «${a[1]}» چه رابطه‌ای دارند: ${ant ? "برعکس هم هستند" : "معنی یکسانی دارند"}.<br>گام ۲: همان رابطه را بین «${b[0]}» و یک کلمه پیدا کن.<br>گام ۳: «${b[1]}» همان رابطه را با «${b[0]}» دارد. پس جواب «${b[1]}» است.`;
+  return mkQ(R, `${a[0]} : ${a[1]} &nbsp;::&nbsp; ${b[0]} : ؟`, b[1], dis, {sub: "تناسب واژگان", exp});
+}
+
+function genMath(R){
+  const t = ri(R,0,4);
+  let seq = [], next, sub = "", exp = "";
+  if(t === 0){ const s = ri(R,1,40), d = ri(R,2,15); for(let k=0;k<5;k++) seq.push(s+k*d); next = s+5*d;
+    sub = "تفاضل ثابت";
+    exp = `گام ۱: عددها را از اول بخوان.<br>گام ۲: فاصله‌ی هر عدد تا عدد بعدی همیشه ${FA(d)} است.<br>گام ۳: عدد بعدی = آخرین عدد + ${FA(d)} = ${FA(next)}.<br>جواب: ${FA(next)}.`; }
+  if(t === 1){ const s = ri(R,1,6), r = ri(R,2,3); for(let k=0;k<5;k++) seq.push(s*r**k); next = s*r**5;
+    sub = "نسبت ثابت";
+    exp = `گام ۱: هر عدد را بر عدد قبلی‌اش تقسیم کن؛ همیشه ${FA(r)} می‌شود.<br>گام ۲: آخرین عدد × ${FA(r)} = ${FA(next)}.<br>جواب: ${FA(next)}.`; }
+  if(t === 2){ const s = ri(R,1,9); for(let k=0;k<5;k++) seq.push((s+k)**2); next = (s+5)**2;
+    sub = "مربع اعداد";
+    exp = `گام ۱: این عددها مربع‌اند: ${FA(s)}²، ${FA(s+1)}²، ${FA(s+2)}² ...<br>گام ۲: ریشه‌ی بعدی ${FA(s+5)} است.<br>گام ۳: ${FA(s+5)}² = ${FA(next)}.<br>جواب: ${FA(next)}.`; }
+  if(t === 3){ let v = ri(R,1,20); const d0 = ri(R,1,4); seq.push(v); for(let k=0;k<4;k++){ v += d0+k; seq.push(v); } next = v + d0 + 4;
+    sub = "تفاضل‌های افزایشی";
+    exp = `گام ۱: فاصله‌ی بین عددها را حساب کن: ${FA(d0)}، ${FA(d0+1)}، ${FA(d0+2)}، ${FA(d0+3)}.<br>گام ۲: هر بار فاصله یک واحد بیشتر می‌شود، پس فاصله‌ی بعدی ${FA(d0+4)} است.<br>گام ۳: آخرین عدد + ${FA(d0+4)} = ${FA(next)}.<br>جواب: ${FA(next)}.`; }
+  if(t === 4){ const x0 = ri(R,1,20), dx = ri(R,2,6), y0 = ri(R,30,60), dy = ri(R,1,5);
+    seq = [x0, y0, x0+dx, y0-dy, x0+2*dx, y0-2*dy]; next = x0+3*dx;
+    sub = "دو ردیف درهم";
+    exp = `گام ۱: عددها را دو ردیف ببین: ردیف اول (عدد اول، سوم، پنجم) و ردیف دوم (عدد دوم، چهارم، ششم).<br>گام ۲: ردیف اول هر بار ${FA(dx)} زیاد می‌شود و ردیف دوم هر بار ${FA(dy)} کم می‌شود.<br>گام ۳: عدد بعدی ردیف اول = ${FA(next)}.<br>جواب: ${FA(next)}.`; }
+  const html = seq.map(FA).join("، ") + "، ؟";
+  const dis = [next+ri(R,1,9), next-ri(R,1,9), next+ri(R,10,25), Math.abs(next-ri(R,10,25))].map(x => FA(x));
+  return mkQ(R, html, FA(next), dis, {sub, exp});
+}
+
+const NOUNS = ["الف","ب","پ","ت","ث","ج","چ","ح","خ","د","ذ","ر"];
+const pl = w => w + "\u200cها";
+function genLogic(R){
+  const [A,B,C] = shuffle(R, NOUNS).slice(0,3);
+  if(R() < .6){
+    return mkQ(R,
+      `همه‌ی ${pl(A)} ${B} هستند. همه‌ی ${pl(B)} ${C} هستند. کدام نتیجه درست است؟`,
+      `همه‌ی ${pl(A)} ${C} هستند`,
+      [`همه‌ی ${pl(C)} ${A} هستند`, `هیچ ${A}\u200cای ${C} نیست`, `بعضی ${pl(C)} ${A} نیستند`],
+      {sub: "نتیجه‌ی قطعی", exp: `گام ۱: جمله‌ی اول: هر ${A} یک ${B} است.<br>گام ۲: جمله‌ی دوم: هر ${B} یک ${C} است.<br>گام ۳: پس هر ${A} هم حتماً یک ${C} است، چون همه‌ی ${A}ها داخل ${B}ها هستند و همه‌ی ${B}ها داخل ${C}ها.<br>جواب: همه‌ی ${A}ها ${C} هستند.`});
+  }
+  return mkQ(R,
+    `همه‌ی ${pl(A)} ${B} هستند. بعضی ${pl(B)} ${C} هستند. کدام نتیجه قطعاً درست است؟`,
+    "نمی‌توان قطعاً نتیجه گرفت",
+    [`همه‌ی ${pl(A)} ${C} هستند`, `همه‌ی ${pl(C)} ${A} هستند`, `هیچ ${A}\u200cای ${C} نیست`],
+    {sub: "نتیجه‌ی غیرقطعی", exp: `گام ۱: جمله‌ی اول: هر ${A} یک ${B} است.<br>گام ۲: جمله‌ی دوم فقط می‌گوید «بعضی ${B}ها ${C} هستند»؛ یعنی همه‌ی ${B}ها ${C} نیستند.<br>گام ۳: آن «بعضی»ها ممکن است ${A} نباشند، پس نمی‌توان مطمئن شد.<br>جواب: نمی‌توان قطعاً نتیجه گرفت.`});
+}
+
+const SHAPES = ["circle","square","triangle","diamond"];
+const SHAPE_FA = {circle:"دایره", square:"مربع", triangle:"مثلث", diamond:"لوزی"};
+const COLS = ["#ef4444","#3b82f6","#22c55e","#f59e0b","#8b5cf6"];
+function shapeEl(s, cx, cy, r, col){
+  if(s === "circle") return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}"/>`;
+  if(s === "square") return `<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="${col}"/>`;
+  if(s === "triangle") return `<polygon points="${cx},${cy-r} ${cx+r},${cy+r} ${cx-r},${cy+r}" fill="${col}"/>`;
+  return `<polygon points="${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}" fill="${col}"/>`;
+}
+function cellG(shape, n, color, rot){
+  let g = "";
+  for(let i=0;i<n;i++) g += shapeEl(shape, 30+(i-(n-1)/2)*9, 30, 5, color);
+  return `<g transform="rotate(${rot} 30 30)">${g}</g>`;
+}
+function cellSVG(shape, n, color, rot, size){
+  return `<svg viewBox="0 0 60 60" width="${size}" height="${size}" style="display:block">${cellG(shape,n,color,rot)}</svg>`;
+}
+function genVisual(R){
+  const sh = shuffle(R, SHAPES).slice(0,3), cols = shuffle(R, COLS).slice(0,3);
+  const start = ri(R,1,2), step = ri(R,1,2), rs = pick(R,[0,15,30,45]);
+  const P = (r,c) => ({shape: sh[c], n: start+r*step, color: cols[c], rot: r*rs});
+  let g = "";
+  for(let r=0;r<3;r++) for(let c=0;c<3;c++){
+    const x = c*70+5, y = r*70+5;
+    if(r === 2 && c === 2){
+      g += `<rect x="${x}" y="${y}" width="60" height="60" fill="none" stroke="#888"/><text x="${x+30}" y="${y+41}" text-anchor="middle" font-size="30" fill="currentColor">؟</text>`;
+    } else {
+      const q = P(r,c);
+      g += `<svg x="${x}" y="${y}" width="60" height="60" viewBox="0 0 60 60"><rect width="60" height="60" fill="none" stroke="#888"/>${cellG(q.shape,q.n,q.color,q.rot)}</svg>`;
+    }
+  }
+  const stem = `<svg viewBox="0 0 215 215" width="230" height="230">${g}</svg>`;
+  const p = P(2,2);
+  const v = [
+    cellSVG(sh[0], p.n, p.color, p.rot, 64),
+    cellSVG(p.shape, p.n-1, p.color, p.rot, 64),
+    cellSVG(p.shape, p.n, cols[0] === p.color ? cols[1] : cols[0], p.rot, 64),
+    cellSVG(p.shape, p.n, p.color, (p.rot+45)%360, 64),
+  ];
+  const exp = `گام ۱: به هر ستون نگاه کن؛ شکل هر ستون همیشه یکی است: ستون اول ${SHAPE_FA[sh[0]]}، ستون دوم ${SHAPE_FA[sh[1]]}، ستون سوم ${SHAPE_FA[sh[2]]}.<br>گام ۲: به هر ردیف نگاه کن؛ تعداد شکل‌ها و چرخش‌ها از ردیفی به ردیف بعد یک قاعده‌ی ثابت دارند.<br>گام ۳: خانه‌ی «؟» در ستون سوم و ردیف سوم است. پس باید ${SHAPE_FA[p.shape]} با ${FA(p.n)} تا، با همان رنگ ستون سوم و چرخش ${FA(p.rot)} درجه باشد.<br>جواب: گزینه‌ای که همین‌ها را دارد.`;
+  return mkQ(R, stem, cellSVG(p.shape, p.n, p.color, p.rot, 64), v, {sub: "قانون ماتریس", exp});
+}
+
+const LET = ["F","G","J","L","P","R"];
+function letterSVG(ch, ang, mir, size){
+  return `<svg viewBox="0 0 60 60" width="${size}" height="${size}"><g transform="rotate(${ang} 30 30)"><g transform="${mir ? "translate(60 0) scale(-1 1)" : ""}"><text x="30" y="46" text-anchor="middle" font-size="46" font-weight="700" font-family="Arial,sans-serif" fill="currentColor">${ch}</text></g></g></svg>`;
+}
+function genSpatial(R){
+  const ch = pick(R, LET), a1 = ri(R,0,23)*15, a2 = (a1 + ri(R,1,23)*15) % 360;
+  const stem = `این حرف را در نظر بگیرید:<br>${letterSVG(ch,a1,false,90)}<br>کدام گزینه همان حرف است که فقط چرخیده و آینه‌ای نشده؟`;
+  const dis = [
+    letterSVG(ch, ri(R,0,23)*15, true, 64),
+    letterSVG(pick(R, LET.filter(x => x !== ch)), ri(R,0,23)*15, false, 64),
+    letterSVG(ch, ri(R,0,23)*15, true, 64),
+  ];
+  const deg = (a2-a1+360)%360;
+  const exp = `گام ۱: حرف ${ch} را در تصویر بالا ببین.<br>گام ۲: آن را ${FA(deg)} درجه بچرخان؛ به گزینه‌ی درست می‌رسی.<br>گام ۳: گزینه‌هایی که حرف برعکس (آینه‌ای) هستند، یا حرف دیگری دارند، غلط‌اند.<br>جواب: همان حرف ${ch} که فقط چرخیده.`;
+  return mkQ(R, stem, letterSVG(ch,a2,false,64), dis, {sub: "چرخش بدون آینه", exp});
+}
+
+function genGeom(R){
+  const t = ri(R,0,3);
+  let txt, ans, sub, exp;
+  if(t === 0){ const l = ri(R,2,25), w = ri(R,2,25); ans = l*w; sub = "مساحت مستطیل";
+    txt = `مساحت مستطیلی به طول ${FA(l)} و عرض ${FA(w)} سانتی‌متر چند سانتی‌متر مربع است؟`;
+    exp = `گام ۱: مساحت مستطیل = طول × عرض.<br>گام ۲: ${FA(l)} × ${FA(w)} = ${FA(ans)}.<br>جواب: ${FA(ans)} سانتی‌متر مربع.`; }
+  if(t === 1){ const l = ri(R,2,25), w = ri(R,2,25); ans = 2*(l+w); sub = "محیط مستطیل";
+    txt = `محیط مستطیلی به طول ${FA(l)} و عرض ${FA(w)} سانتی‌متر چند سانتی‌متر است؟`;
+    exp = `گام ۱: محیط مستطیل = دو بار (طول + عرض).<br>گام ۲: ${FA(l)} + ${FA(w)} = ${FA(l+w)}، و ${FA(l+w)} × ۲ = ${FA(ans)}.<br>جواب: ${FA(ans)} سانتی‌متر.`; }
+  if(t === 2){ const b = 2*ri(R,2,20), h = ri(R,2,25); ans = b*h/2; sub = "مساحت مثلث";
+    txt = `مساحت مثلثی با قاعده‌ی ${FA(b)} و ارتفاع ${FA(h)} سانتی‌متر چند سانتی‌متر مربع است؟`;
+    exp = `گام ۱: مساحت مثلث = قاعده × ارتفاع ÷ ۲.<br>گام ۲: ${FA(b)} × ${FA(h)} = ${FA(b*h)}، و ${FA(b*h)} ÷ ۲ = ${FA(ans)}.<br>جواب: ${FA(ans)} سانتی‌متر مربع.`; }
+  if(t === 3){ const s = ri(R,2,20); ans = 4*s; sub = "محیط مربع";
+    txt = `محیط مربعی به ضلع ${FA(s)} سانتی‌متر چند سانتی‌متر است؟`;
+    exp = `گام ۱: محیط مربع = ۴ × ضلع.<br>گام ۲: ۴ × ${FA(s)} = ${FA(ans)}.<br>جواب: ${FA(ans)} سانتی‌متر.`; }
+  const dis = [ans+ri(R,1,9), Math.abs(ans-ri(R,1,9)), ans+ri(R,10,30)].map(x => FA(x));
+  return mkQ(R, txt, FA(ans), dis, {sub, exp});
+}
+
+function genCalc(R){
+  let op1 = pick(R,["+","−","×"]), op2 = pick(R,["+","−","×","÷"]);
+  let a, b, c, inner;
+  if(op2 === "÷"){
+    op1 = pick(R,["+","−"]);
+    c = ri(R,2,9); inner = c*ri(R,2,12);
+    if(op1 === "+"){ b = ri(R,1,inner-1); a = inner-b; }
+    else { b = ri(R,1,12); a = inner+b; }
+  } else {
+    a = ri(R,2,30); b = ri(R,2,12);
+    if(op1 === "−" && a <= b) a = b + ri(R,1,20);
+    inner = op1 === "+" ? a+b : op1 === "−" ? a-b : a*b;
+    c = ri(R,2,12);
+    if(op2 === "−" && inner <= c) c = ri(R,1,Math.max(1, inner-1));
+  }
+  inner = op1 === "+" ? a+b : op1 === "−" ? a-b : a*b;
+  const v = op2 === "+" ? inner+c : op2 === "−" ? inner-c : op2 === "×" ? inner*c : inner/c;
+  const html = `(${FA(a)} ${op1} ${FA(b)}) ${op2} ${FA(c)} = ؟`;
+  const dis = [v+ri(R,1,9), Math.abs(v-ri(R,1,9)), v+ri(R,10,20)].map(x => FA(x));
+  const exp = `گام ۱: اول کار داخل پرانتز: ${FA(a)} ${op1} ${FA(b)} = ${FA(inner)}.<br>گام ۲: حالا ${FA(inner)} ${op2} ${FA(c)} = ${FA(v)}.<br>جواب: ${FA(v)}.`;
+  return mkQ(R, html, FA(v), dis, {sub: "ترتیب عملیات", exp});
+}
+
+function genMech(R){
+  if(R() < .5){
+    const tA = ri(R,12,60), tB = ri(R,8,40);
+    const ans = (tA/tB).toFixed(2);
+    const txt = `چرخ‌دنده‌ی A با ${FA(tA)} دندانه با چرخ‌دنده‌ی B با ${FA(tB)} دندانه درگیر است. وقتی A یک دور بچرخد، B چند دور می‌چرخد؟ (تا دو رقم اعشار)`;
+    const dis = [(tB/tA).toFixed(2), (+ans+0.5).toFixed(2), Math.max(0, +ans-0.4).toFixed(2)].map(x => FA(x));
+    const exp = `گام ۱: یک دور کامل A یعنی ${FA(tA)} دندانه‌ی A جلو می‌رود.<br>گام ۲: B هر دور ${FA(tB)} دندانه دارد.<br>گام ۳: تعداد دور B = ${FA(tA)} ÷ ${FA(tB)} = ${FA(ans)}.<br>جواب: ${FA(ans)} دور.`;
+    return mkQ(R, txt, FA(ans), dis, {sub: "چرخ‌دنده", exp});
+  }
+  const F = ri(R,5,60), d = ri(R,1,12), ans = F*d;
+  const txt = `نیروی ${FA(F)} نیوتونی در فاصله‌ی ${FA(d)} متری از تکیه‌گاه یک اهرم، چند نیوتون‌متر گشتاور ایجاد می‌کند؟`;
+  const dis = [ans+ri(R,1,9), ans+ri(R,10,20), Math.abs(ans-ri(R,1,9))].map(x => FA(x));
+  const exp = `گام ۱: فرمول گشتاور: نیرو × فاصله.<br>گام ۲: ${FA(F)} × ${FA(d)} = ${FA(ans)}.<br>جواب: ${FA(ans)} نیوتون‌متر.`;
+  return mkQ(R, txt, FA(ans), dis, {sub: "گشتاور اهرم", exp});
+}
+
+const CATS = [
+  ["سیب","موز","پرتقال","انار","هلو","گیلاس"],
+  ["گربه","سگ","اسب","خرس","شیر","گاو"],
+  ["اتوبوس","قطار","دوچرخه","هواپیما","کشتی","تاکسی"],
+  ["چکش","اره","انبر","پیچ‌گوشتی","سوهان","رنده"]
+];
+const CAT_NAMES = ["میوه","حیوان","وسیله‌ی نقلیه","ابزار"];
+function genOdd(R){
+  const xi = ri(R,0,3); let yi; do { yi = ri(R,0,3); } while(yi === xi);
+  const three = shuffle(R, CATS[xi]).slice(0,3), odd = pick(R, CATS[yi]);
+  const exp = `گام ۱: سه گزینه‌ی «${three.join("، ")}» را نگاه کن؛ هر سه ${CAT_NAMES[xi]} هستند.<br>گام ۲: «${odd}» ${CAT_NAMES[yi]} است، نه ${CAT_NAMES[xi]}.<br>جواب: «${odd}» با بقیه فرق دارد.`;
+  const q = mkQ(R, "کدام گزینه با بقیه ارتباط ندارد؟", odd, three, {sub: "واژه‌ی ناهمگون", exp});
+  if(q) q.key += "|" + three.join(",");
+  return q;
+}
+
+function genSpeed(R){
+  if(R() < .5){
+    let s = ""; for(let i=0;i<14;i++) s += ri(R,0,9);
+    const d = ri(R,0,9), cnt = [...s].filter(c => +c === d).length;
+    const dis = [cnt+1, cnt-1, cnt+2].filter(x => x >= 0);
+    const exp = `گام ۱: رشته را از اول تا آخر، رقم به رقم بخوان.<br>گام ۲: هر بار که رقم ${FA(d)} را دیدی یک بشمار.<br>گام ۳: جمع شمارش = ${FA(cnt)}.<br>جواب: ${FA(cnt)}.`;
+    return mkQ(R, `در رشته‌ی <b dir="ltr">${s}</b> رقم ${FA(d)} چند بار دیده می‌شود؟`, FA(cnt), dis.map(x => FA(x)), {sub: "شمارش رقم", exp});
+  }
+  const L = "ABCDEFGHKMNPRSTW".split("");
+  const s1 = Array.from({length:8}, () => pick(R,L));
+  const s2 = s1.slice();
+  const m = ri(R,1,4);
+  shuffle(R,[0,1,2,3,4,5,6,7]).slice(0,m).forEach(i => { s2[i] = pick(R, L.filter(x => x !== s1[i])); });
+  const dis = [m+1, m-1, m+2].filter(x => x >= 0 && x <= 8);
+  const exp = `گام ۱: دو رشته را زیر هم بگذار و حرف به حرف مقایسه کن.<br>گام ۲: هر جا حرف‌ها با هم فرق داشتند یک بشمار.<br>گام ۳: جمع فرق‌ها = ${FA(m)}.<br>جواب: ${FA(m)}.`;
+  return mkQ(R, `در دو رشته‌ی <b dir="ltr">${s1.join("")}</b> و <b dir="ltr">${s2.join("")}</b> چند جای کاراکتر متفاوت است؟`, FA(m), dis.map(x => FA(x)), {sub: "مقایسه‌ی کاراکتر", exp});
+}
+
+const GEN = [genVerbal, genMath, genLogic, genVisual, genSpatial, genGeom, genCalc, genMech, genOdd, genSpeed];
+
+// ================= Tests: new 3D icon shapes =================
+const PAL = [
+  ["#60a5fa","#2563eb"],["#34d399","#059669"],["#fbbf24","#d97706"],
+  ["#f472b6","#db2777"],["#a78bfa","#7c3aed"],["#22d3ee","#0891b2"],
+  ["#f87171","#dc2626"],["#94a3b8","#475569"],["#fb923c","#ea580c"],
+  ["#4ade80","#16a34a"]
+];
+const BODY = [
+  // 0 verbal — open book
+  f => `<path d="M8 14 L32 8 L32 52 L8 48Z" fill="${f}"/><path d="M56 14 L32 8 L32 52 L56 48Z" fill="${f}" opacity=".85"/><path d="M12 20 L28 16" stroke="#fff" stroke-width="1.6" opacity=".4" stroke-linecap="round"/><path d="M12 28 L28 24" stroke="#fff" stroke-width="1.6" opacity=".3" stroke-linecap="round"/><path d="M36 16 L52 20" stroke="#fff" stroke-width="1.6" opacity=".3" stroke-linecap="round"/>`,
+  // 1 math — number blocks
+  f => `<rect x="10" y="42" width="44" height="10" rx="3" fill="${f}"/><rect x="14" y="28" width="14" height="12" rx="3" fill="${f}"/><rect x="36" y="28" width="14" height="12" rx="3" fill="${f}" opacity=".9"/><rect x="22" y="12" width="20" height="14" rx="3" fill="${f}"/><text x="32" y="22" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">123</text>`,
+  // 2 logic — puzzle piece
+  f => `<path d="M14 18h12a6 6 0 0 1 6-6a6 6 0 0 1 6 6h12v12a6 6 0 0 0 6 6a6 6 0 0 0-6 6v12h-12a6 6 0 0 1-6 6a6 6 0 0 1-6-6h-12v-12a6 6 0 0 0-6-6a6 6 0 0 0 6-6z" fill="${f}"/><circle cx="32" cy="32" r="5" fill="#fff" opacity=".3"/>`,
+  // 3 visual — eye
+  f => `<ellipse cx="32" cy="32" rx="28" ry="18" fill="${f}"/><circle cx="32" cy="32" r="12" fill="#fff" opacity=".95"/><circle cx="32" cy="32" r="7" fill="${f}"/><circle cx="32" cy="32" r="3" fill="#fff"/><ellipse cx="28" cy="28" rx="3" ry="2" fill="#fff" opacity=".45"/>`,
+  // 4 spatial — stacked platforms
+  f => `<path d="M8 40 L32 28 L56 40 L32 52Z" fill="${f}" opacity=".7"/><path d="M12 28 L32 18 L52 28 L32 38Z" fill="${f}"/><path d="M16 16 L32 8 L48 16 L32 24Z" fill="#fff" opacity=".88"/>`,
+  // 5 geometry — hexagon
+  f => `<path d="M32 6 L52 17 L52 39 L32 50 L12 39 L12 17Z" fill="${f}"/><path d="M32 6 L52 17 L32 28 L12 17Z" fill="#fff" opacity=".28"/><path d="M32 18 L40 23 L40 33 L32 38 L24 33 L24 23Z" fill="#fff" opacity=".18"/>`,
+  // 6 computation — chip
+  f => `<rect x="14" y="14" width="36" height="36" rx="6" fill="${f}"/><rect x="22" y="22" width="20" height="20" rx="3" fill="#fff" opacity=".88"/><rect x="26" y="26" width="12" height="12" rx="2" fill="${f}" opacity=".65"/><rect x="8" y="20" width="6" height="3" rx="1" fill="${f}"/><rect x="8" y="30" width="6" height="3" rx="1" fill="${f}"/><rect x="50" y="20" width="6" height="3" rx="1" fill="${f}"/><rect x="50" y="30" width="6" height="3" rx="1" fill="${f}"/><rect x="22" y="8" width="3" height="6" rx="1" fill="${f}"/><rect x="32" y="8" width="3" height="6" rx="1" fill="${f}"/><rect x="22" y="50" width="3" height="6" rx="1" fill="${f}"/><rect x="32" y="50" width="3" height="6" rx="1" fill="${f}"/>`,
+  // 7 mechanical — wrench
+  f => `<circle cx="42" cy="22" r="12" fill="none" stroke="${f}" stroke-width="7"/><circle cx="42" cy="22" r="5" fill="#fff" opacity=".85"/><path d="M34 30 L16 50a5 5 0 0 0 7 7L42 38" fill="${f}"/>`,
+  // 8 creativity — star
+  f => `<path d="M32 4 L38 24 L58 24 L42 36 L48 56 L32 44 L16 56 L22 36 L6 24 L26 24Z" fill="${f}"/><path d="M32 4 L38 24 L32 28 L26 24Z" fill="#fff" opacity=".32"/><circle cx="32" cy="30" r="6" fill="#fff" opacity=".22"/>`,
+  // 9 speed — stopwatch
+  f => `<circle cx="32" cy="34" r="24" fill="${f}"/><circle cx="32" cy="34" r="18" fill="#fff" opacity=".92"/><line x1="32" y1="34" x2="32" y2="22" stroke="${f}" stroke-width="2.5" stroke-linecap="round"/><line x1="32" y1="34" x2="42" y2="38" stroke="${f}" stroke-width="2" stroke-linecap="round" opacity=".8"/><circle cx="32" cy="34" r="3" fill="${f}"/><rect x="28" y="6" width="8" height="6" rx="2" fill="${f}"/><path d="M22 12 Q32 4 42 12" fill="none" stroke="${f}" stroke-width="3" stroke-linecap="round"/>`
+];
+function symbol(i){
+  const id = "ig" + i, sh = "igs" + i;
+  return `<svg viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <radialGradient id="${id}" cx="0.30" cy="0.24" r="0.80">
+        <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+        <stop offset="18%" stop-color="${PAL[i][0]}" stop-opacity="0.98"/>
+        <stop offset="58%" stop-color="${PAL[i][0]}"/>
+        <stop offset="100%" stop-color="${PAL[i][1]}"/>
+      </radialGradient>
+      <linearGradient id="${sh}" x1="0.08" y1="0.02" x2="0.95" y2="0.98">
+        <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#000" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#000" stop-opacity="0.28"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="32" cy="61.5" rx="20" ry="3.5" fill="rgba(0,0,0,0.3)"/>
+    <g transform="translate(0 3.5)" opacity="0.42">${BODY[i]("#000")}</g>
+    ${BODY[i](`url(#${id})`)}
+    <g opacity="0.5">${BODY[i](`url(#${sh})`).replace(/fill="#fff"[^/]*\/>/g,"")}</g>
+    <ellipse cx="21" cy="15" rx="11" ry="5.5" fill="#fff" opacity="0.40" transform="rotate(-30 21 15)"/>
+  </svg>`;
+}
+
+// ================= Tests: build sets (1000 unique per section) =================
+const TARGET = 1000;
+const built = {};
+function buildSet(i){
+  if(built[i]) return built[i];
+  const R = mulberry32(1000 + i*7919);
+  const out = [], seen = new Set();
+  let tries = 0;
+  while(out.length < TARGET && tries < 300000){
+    tries++;
+    const q = GEN[i](R);
+    if(!q || seen.has(q.key)) continue;
+    seen.add(q.key);
+    out.push(q);
+  }
+  built[i] = out;
+  return out;
+}
+
+// ================= Tests: UI =================
+const PER = 25;
+let cur = -1, qs = [], ans = [], page = 0;
+const $ = id => document.getElementById(id);
+function showTest(id){ ["home","test","result"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+
+function renderHome(){
+  $("sections").innerHTML = SECTIONS.map((s,i) => `
+    <div class="tcard sec">
+      <div class="sym">${symbol(i)}</div>
+      <h2>${s.title}</h2>
+      <p>${s.desc}</p>
+      <button class="btn primary" data-i="${i}">شروع آزمون ۱۰۰۰ سؤالی</button>
+    </div>`).join("");
+  $("sections").querySelectorAll("button[data-i]").forEach(b => b.onclick = () => openSection(+b.dataset.i));
+}
+
+function openSection(i){
+  cur = i;
+  qs = buildSet(i);
+  ans = new Array(qs.length).fill(-1);
+  page = 0;
+  $("secTitle").textContent = SECTIONS[i].title;
+  showTest("test");
+  renderPage();
+}
+
+function answeredCount(){ return ans.filter(a => a >= 0).length; }
+
+function renderPage(){
+  const from = page*PER, to = Math.min(qs.length, from+PER);
+  let html = "";
+  for(let k=from;k<to;k++){
+    const q = qs[k];
+    html += `<div class="q">
+      <div class="qn">سؤال ${FA(k+1)}</div>
+      <div class="qs">${q.html}</div>
+      <div class="opts">${q.opts.map((o,j) => `<button class="opt${ans[k]===j?" sel":""}" data-k="${k}" data-j="${j}">${o}</button>`).join("")}</div>
+    </div>`;
+  }
+  $("qbox").innerHTML = html;
+  $("prog").textContent = `پاسخ داده‌شده: ${FA(answeredCount())} از ${FA(qs.length)}`;
+  $("pageInfo").textContent = `صفحه ${FA(page+1)} از ${FA(Math.ceil(qs.length/PER))}`;
+  $("prev").disabled = page === 0;
+  $("next").disabled = to >= qs.length;
+}
+
+$("qbox").addEventListener("click", e => {
+  const b = e.target.closest(".opt");
+  if(!b) return;
+  const k = +b.dataset.k, j = +b.dataset.j;
+  ans[k] = j;
+  b.parentElement.querySelectorAll(".opt").forEach(x => x.classList.toggle("sel", x === b));
+  $("prog").textContent = `پاسخ داده‌شده: ${FA(answeredCount())} از ${FA(qs.length)}`;
+});
+
+$("prev").onclick = () => { if(page > 0){ page--; renderPage(); window.scrollTo(0,0); } };
+$("next").onclick = () => { if((page+1)*PER < qs.length){ page++; renderPage(); window.scrollTo(0,0); } };
+$("back").onclick = () => showTest("home");
+$("sheetBtn").onclick = () => showResult();
+$("backToTest").onclick = () => showTest("test");
+$("again").onclick = () => showTest("home");
+$("finish").onclick = () => {
+  if(answeredCount() < qs.length && !confirm(`${FA(qs.length - answeredCount())} سؤال بی‌پاسخ مانده. نتیجه نهایی شود؟`)) return;
+  showResult();
+  if(window.saveResult){
+    const answered = answeredCount();
+    const correct = ans.filter((a,k) => a >= 0 && a === qs[k].ans).length;
+    window.saveResult({
+      section: SECTIONS[cur].title,
+      total: qs.length,
+      answered: answered,
+      correct: correct,
+      wrong: answered - correct,
+      unanswered: qs.length - answered,
+      accuracy: answered ? Math.round(correct/answered*100) : 0
+    });
+  }
+};
+
+function showResult(){
+  const answered = answeredCount();
+  const correct = ans.filter((a,k) => a >= 0 && a === qs[k].ans).length;
+  const wrong = answered - correct;
+  const unans = qs.length - answered;
+  const pct = answered ? Math.round(correct/answered*100) : 0;
+  $("scoreText").textContent = `${FA(correct)} درست از ${FA(answered)} پاسخ داده‌شده`;
+  $("scoreDetail").textContent = `${SECTIONS[cur].title} · از ${FA(qs.length)} سؤال · دقت ${FA(pct)}٪`;
+  renderAnalysis(correct, wrong, unans, pct);
+  renderSheet(currentFilter);
+  showTest("result");
+}
+function renderAnalysis(correct, wrong, unans, pct){
+  const bySub = {};
+  qs.forEach((q,k) => {
+    const s = q.sub || "عمومی";
+    bySub[s] = bySub[s] || {total:0, answered:0, correct:0};
+    bySub[s].total++;
+    if(ans[k] >= 0){ bySub[s].answered++; if(ans[k] === q.ans) bySub[s].correct++; }
+  });
+  const rows = Object.entries(bySub).map(([s,v]) => {
+    const acc = v.answered ? Math.round(v.correct/v.answered*100) : null;
+    return `<tr><td>${s}</td><td>${FA(v.total)}</td><td>${FA(v.answered)}</td><td>${FA(v.correct)}</td><td>${acc === null ? "—" : FA(acc)+"٪"}</td></tr>`;
+  }).join("");
+  $("analysis").innerHTML = `
+    <h3 style="margin:0 0 8px">تحلیل نتیجه</h3>
+    <p style="margin:0 0 10px">درست: <b>${FA(correct)}</b> · نادرست: <b>${FA(wrong)}</b> · بی‌پاسخ: <b>${FA(unans)}</b> · دقت: <b>${FA(pct)}٪</b></p>
+    <div class="sheet"><table><thead><tr><th>نوع سؤال</th><th>کل</th><th>پاسخ داده‌شده</th><th>درست</th><th>دقت</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+let currentFilter = "all";
+function renderSheet(filter){
+  currentFilter = filter;
+  const rows = [];
+  qs.forEach((q,k) => {
+    const unanswered = ans[k] < 0;
+    const ok = !unanswered && ans[k] === q.ans;
+    if(filter === "bad" && ok) return;
+    const mark = unanswered ? "—" : (ok ? "✓" : "✗");
+    const cls = unanswered ? "unans" : (ok ? "mark-ok" : "mark-bad");
+    rows.push(`<tr class="${ok ? "" : "bad"}">
+      <td class="jump" data-k="${k}" title="رفتن به این سؤال در آزمون">${FA(k+1)}</td>
+      <td class="sq">${q.html}</td>
+      <td>${q.sub || ""}</td>
+      <td>${unanswered ? "بی‌پاسخ" : q.opts[ans[k]]}</td>
+      <td><b>${q.opts[q.ans]}</b></td>
+      <td class="${cls}">${mark}</td>
+      <td class="expl">${q.exp || ""}</td>
+    </tr>`);
+  });
+  $("sheetBody").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="7">موردی برای نمایش نیست</td></tr>`;
+  document.querySelectorAll(".filters .btn").forEach(b => b.classList.toggle("primary", b.dataset.f === filter));
+}
+// Click a question number in the answer sheet to jump to it in the test.
+$("sheetBody").addEventListener("click", e => {
+  const td = e.target.closest(".jump");
+  if(!td) return;
+  page = Math.floor(+td.dataset.k / PER);
+  renderPage();
+  showTest("test");
+});
+document.querySelectorAll(".filters .btn").forEach(b => b.onclick = () => renderSheet(b.dataset.f));
+
+
+// ================= Academic Advisor (مشاور تحصیلی) =================
+let advStarted = false;
+const advState = { tone:"warm", level:"", interest:"", strength:"", goal:"", hours:"" };
+
+const ADV_TONES = [
+  {id:"warm", label:"گرم و دوستانه 💛", desc:"صمیمی و خودمونی"},
+  {id:"formal", label:"رسمی و حرفه‌ای 👔", desc:"مختصر و جدی"},
+  {id:"energetic", label:"پرانرژی و انگیزشی 🔥", desc:"پر شور و تشویقی"},
+  {id:"calm", label:"آرام و حمایت‌گر 🌿", desc:"ملایم و بدون فشار"}
+];
+
+const ADV_LEVELS = [
+  {id:"middle", label:"متوسطه اول (هفتم تا نهم)"},
+  {id:"high", label:"متوسطه دوم (دهم تا دوازدهم)"},
+  {id:"preuni", label:"پشت‌کنکوری / فارغ‌التحصیل"},
+  {id:"uni", label:"دانشجو"},
+  {id:"other", label:"سایر / هنوز مشخص نیست"}
+];
+const ADV_INTERESTS = [
+  {id:"math", label:"ریاضی و منطق"},
+  {id:"science", label:"علوم تجربی و پزشکی"},
+  {id:"eng", label:"مهندسی و فنی"},
+  {id:"human", label:"علوم انسانی و حقوق"},
+  {id:"art", label:"هنر، طراحی و رسانه"},
+  {id:"lang", label:"زبان و ادبیات"},
+  {id:"biz", label:"کسب‌وکار و مدیریت"},
+  {id:"unsure", label:"هنوز مطمئن نیستم"}
+];
+const ADV_STRENGTHS = [
+  {id:"verbal", label:"کلامی و درک مطلب"},
+  {id:"math", label:"عددی و محاسباتی"},
+  {id:"logic", label:"استدلال منطقی"},
+  {id:"visual", label:"تصویری و فضایی"},
+  {id:"speed", label:"سرعت و دقت"},
+  {id:"creative", label:"خلاقیت و ایده‌پردازی"},
+  {id:"unknown", label:"نمی‌دانم / تست نزدم"}
+];
+const ADV_GOALS = [
+  {id:"konkur", label:"موفقیت در کنکور"},
+  {id:"major", label:"انتخاب رشته مناسب"},
+  {id:"study", label:"بهبود روش مطالعه"},
+  {id:"focus", label:"تمرکز و مدیریت زمان"},
+  {id:"career", label:"مسیر شغلی آینده"},
+  {id:"all", label:"کمی از همه"}
+];
+const ADV_HOURS = [
+  {id:"low", label:"کمتر از ۱ ساعت در روز"},
+  {id:"mid", label:"۱ تا ۳ ساعت"},
+  {id:"high", label:"۳ تا ۵ ساعت"},
+  {id:"intense", label:"بیش از ۵ ساعت"}
+];
+
+const ADV_PATHS = {
+  math: {title:"مسیر ریاضی و علوم پایه", items:["رشته‌های پیشنهادی: ریاضیات، آمار، علوم کامپیوتر، فیزیک","روی حل مسئله و المپیاد یا مسابقات منطقی تمرکز کن","روزانه ۳۰–۴۵ دقیقه مسئله غیردرسی حل کن"]},
+  science: {title:"مسیر تجربی و سلامت", items:["رشته‌های پیشنهادی: پزشکی، دندان‌پزشکی، داروسازی، زیست‌فناوری","زیست و شیمی را مفهومی بخوان؛ خلاصه‌نویسی فعال داشته باش","آزمایشگاه ذهنی: هر فصل را به مثال واقعی وصل کن"]},
+  eng: {title:"مسیر مهندسی و فنی", items:["رشته‌های پیشنهادی: برق، کامپیوتر، مکانیک، صنایع، عمران","ریاضی و فیزیک را پایه قوی کن؛ پروژه‌های کوچک بساز","تفکر سیستمی و کار تیمی را تمرین کن"]},
+  human: {title:"مسیر علوم انسانی", items:["رشته‌های پیشنهادی: حقوق، روان‌شناسی، اقتصاد، علوم سیاسی","خواندن عمیق و نوشتن استدلالی را تقویت کن","اخبار و متون تحلیلی بخوان و خلاصه بنویس"]},
+  art: {title:"مسیر هنر و رسانه", items:["رشته‌های پیشنهادی: گرافیک، معماری، سینما، طراحی صنعتی","نمونه کار (پورتفولیو) جمع کن؛ هر هفته یک پروژه کوچک","مبانی ترکیب‌بندی و داستان‌گویی را جدی بگیر"]},
+  lang: {title:"مسیر زبان و ادبیات", items:["رشته‌های پیشنهادی: زبان‌های خارجی، ادبیات، مترجمی","هر روز ورودی زبان داشته باش (شنیدن + خواندن)","بازنویسی و ترجمه معکوس تمرین کن"]},
+  biz: {title:"مسیر کسب‌وکار", items:["رشته‌های پیشنهادی: مدیریت، حسابداری، کارآفرینی، بازاریابی","یک ide کوچک را از ایده تا اجرا پیش ببر","اقتصاد روزمره و مهارت مذاکره را تمرین کن"]},
+  unsure: {title:"مسیر کشف علاقه", items:["۲ هفته روی سه حوزه مختلف آزمایش کن (هر حوزه چند جلسه)","نتایج تست‌های هوش مغزستان را با حس علاقه‌ات مقایسه کن","با یک مشاور مدرسه یا دانشجو در رشته‌های مختلف حرف بزن"]}
+};
+
+function advEl(id){ return document.getElementById(id); }
+
+function advBot(html){
+  const d = document.createElement("div");
+  d.className = "adv-msg bot";
+  d.innerHTML = html;
+  advEl("advChat").appendChild(d);
+  advEl("advChat").scrollTop = advEl("advChat").scrollHeight;
+}
+function advUser(text){
+  const d = document.createElement("div");
+  d.className = "adv-msg user";
+  d.textContent = text;
+  advEl("advChat").appendChild(d);
+  advEl("advChat").scrollTop = advEl("advChat").scrollHeight;
+}
+function advClearChoices(){
+  advEl("advChoices").innerHTML = "";
+  advEl("advInputRow").classList.add("hidden");
+}
+function advChoices(options, onPick){
+  advClearChoices();
+  const box = advEl("advChoices");
+  options.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = o.label;
+    b.onclick = () => { advUser(o.label); advClearChoices(); onPick(o); };
+    box.appendChild(b);
+  });
+}
+function advFreeText(placeholder, onSubmit){
+  advClearChoices();
+  const row = advEl("advInputRow");
+  const inp = advEl("advInput");
+  row.classList.remove("hidden");
+  inp.placeholder = placeholder || "اینجا بنویس...";
+  inp.value = "";
+  inp.focus();
+  const go = () => {
+    const v = inp.value.trim();
+    if(!v) return;
+    advUser(v);
+    row.classList.add("hidden");
+    onSubmit(v);
+  };
+  advEl("advSend").onclick = go;
+  inp.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); go(); } };
+}
+
+// Pick one random item from array (or return string as-is)
+function pickOne(v){
+  if(Array.isArray(v)) return v[Math.floor(Math.random() * v.length)];
+  return v;
+}
+function toneText(map){
+  const raw = map[advState.tone] || map.warm || Object.values(map)[0];
+  return pickOne(raw);
+}
+
+function advStart(){
+  advStarted = true;
+  Object.keys(advState).forEach(k => advState[k] = "");
+  advState.tone = "warm";
+  advEl("advChat").innerHTML = "";
+  advClearChoices();
+  const greetings = [
+    `سلام 🌟 من <strong>هیراد</strong> هستم، مشاور مغزستان.<br><br>قبل از شروع، دوست داری گفت‌وگوی ما چه لحنی داشته باشه؟ هر کدوم رو انتخاب کنی، با همون سبک باهات حرف می‌زنم.`,
+    `درود ✨ من <strong>هیراد</strong>ام، همراهت تو مغزستان.<br><br>اول بگو ترجیح می‌دی با چه لحنی حرف بزنیم؟ بعدش راحت پیش می‌ریم.`,
+    `سلام خوش اومدی 👋 من <strong>هیراد</strong> هستم.<br><br>می‌خوای گفت‌وگومون گرم باشه، رسمی، پرانرژی یا آروم؟ خودت انتخاب کن.`
+  ];
+  advBot(pickOne(greetings));
+  advChoices(ADV_TONES, tone => {
+    advState.tone = tone.id;
+    setTimeout(() => advAskLevel(), 280);
+  });
+}
+
+function advAskLevel(){
+  const msg = toneText({
+    warm: [
+      `عالیه 💛 از این به بعد با لحن <strong>گرم و دوستانه</strong> باهات حرف می‌زنم.<br><br>اینجا خبری از اجبار نیست؛ هر سوالی که دوست داشتی جواب بده، هر جا خواستی هم می‌تونی رد شی 😊<br><br>اگر حالش رو داری، بگو الان تقریباً در چه مقطعی هستی؟`,
+      `خوشحالم 💛 لحن <strong>گرم و دوستانه</strong> فعاله.<br><br>هر چی راحت‌تری جواب بده، هیچ فشاری نیست. اول بگو الان کجای مسیر تحصیلی هستی؟`,
+      `حله 💛 با لحن خودمونی پیش می‌ریم.<br><br>هر وقت خواستی می‌تونی رد شی. بگو الان تقریباً در چه مقطعی هستی؟`
+    ],
+    formal: [
+      `بسیار خب. لحن گفت‌وگو روی <strong>رسمی و حرفه‌ای</strong> تنظیم شد.<br><br>لطفاً مقطع تحصیلی فعلی‌تان را مشخص کنید.`,
+      `لحن <strong>رسمی</strong> انتخاب شد.<br><br>لطفاً مقطع تحصیلی خود را مشخص فرمایید.`,
+      `متوجه شدم. با لحن حرفه‌ای ادامه می‌دهیم.<br><br>مقطع تحصیلی فعلی‌تان کدام است؟`
+    ],
+    energetic: [
+      `یه‌الله! 🔥 لحن <strong>پرانرژی و انگیزشی</strong> فعال شد!<br><br>آماده‌ای که مسیرت رو روشن‌تر کنیم؟ اول بگو الان کجای مسیر تحصیلی هستی؟`,
+      `آتش روشن شد! 🔥 با لحن انگیزشی می‌ریم جلو.<br><br>بگو الان کجای راهی تا با هم بتازیم؟`,
+      `حله قهرمان! 💪 لحن پرانرژی آماده‌ست.<br><br>اول بگو الان تو کدوم مقطع تحصیلی هستی؟`
+    ],
+    calm: [
+      `باشه 🌿 از این به بعد با لحن <strong>آرام و حمایت‌گر</strong> پیش می‌رویم.<br><br>هیچ عجله‌ای نیست. هر وقت آماده‌ای بگو الان تقریباً در چه مقطعی هستی.`,
+      `خوبه 🌿 لحن آرام و حمایت‌گر انتخاب شد.<br><br>آروم بگو الان در چه مقطعی هستی؛ عجله‌ای نیست.`,
+      `ممنون 🌿 با لحن ملایم پیش می‌ریم.<br><br>هر وقت خواستی بگو الان تقریباً کجای مسیر تحصیلی هستی.`
+    ]
+  });
+  advBot(msg);
+  advChoices(ADV_LEVELS, o => {
+    advState.level = o.id;
+    setTimeout(() => advAskInterest(o), 280);
+  });
+}
+
+function advAskInterest(levelOpt){
+  const label = levelOpt.label.replace(/[()]/g,"");
+  const msg = toneText({
+    warm: [
+      `عالیه 🙌 برای ${label} یه کم فرق می‌کنه.<br><br>حالا اگر دوست داری بگو کدوم حوزه بیشتر دلت رو می‌بره یا کنجکاوت می‌کنه؟ هیچی اجباری نیست 💚`,
+      `خوبه 🙌 برای ${label} بعداً دقیق‌تر برنامه می‌ریزیم.<br><br>کدوم حوزه بیشتر به دلت نزدیکه؟ هر چی به ذهنت می‌رسه کافیه.`,
+      `ممنون که گفتی 💛 برای ${label} یه مسیر جدا داریم.<br><br>اگر دوست داشتی بگو کدوم حوزه بیشتر کنجکاوت می‌کنه.`
+    ],
+    formal: [
+      `متوجه شدم. برای مقطع ${label} برنامه‌ریزی متفاوت است.<br><br>لطفاً حوزه علاقه‌مندی اصلی خود را انتخاب کنید.`,
+      `ثبت شد. در مقطع ${label} انتخاب حوزه اهمیت دارد.<br><br>حوزه علاقه‌مندی خود را مشخص کنید.`,
+      `برای ${label} مسیرهای مختلفی وجود دارد.<br><br>لطفاً حوزه اصلی علاقه‌تان را انتخاب نمایید.`
+    ],
+    energetic: [
+      `حله! 💪 برای ${label} می‌تونیم حسابی برنامه بریزیم!<br><br>کدوم حوزه بیشتر بهت انرژی می‌ده؟ انتخاب کن!`,
+      `عالی! 🚀 ${label} جای پیشرفت زیاد داره.<br><br>کدوم حوزه دلت رو قلقلک می‌ده؟ بزن بریم!`,
+      `حله قهرمان! 🔥 برای ${label} آماده‌ایم.<br><br>کدوم حوزه بیشتر بهت انرژی می‌ده؟`
+    ],
+    calm: [
+      `ممنون که گفتی 🌿 برای ${label} آروم جلو می‌رویم.<br><br>اگر مایل باشی بگو کدوم حوزه بیشتر به دلت نزدیکه.`,
+      `خوبه 🌿 برای ${label} بدون عجله پیش می‌ریم.<br><br>کدوم حوزه الان برات جذاب‌تره؟`,
+      `متوجه شدم 🌱 برای ${label} قدم‌به‌قدم می‌ریم.<br><br>اگر خواستی بگو کدوم حوزه بیشتر بهت می‌چسبه.`
+    ]
+  });
+  advBot(msg);
+  advChoices(ADV_INTERESTS, o2 => {
+    advState.interest = o2.id;
+    setTimeout(() => advAskStrength(), 280);
+  });
+}
+
+function advAskStrength(){
+  const msg = toneText({
+    warm: [
+      `خوشحالم که گفتی ✨<br>از نظر <strong>نقطه قوت ذهنی</strong> خودت رو چطور می‌بینی؟ (اگر تست‌های مغزستان رو زدی، همون حس رو در نظر بگیر)<br>هر چی به ذهنت می‌رسه خوبه، حتی «نمی‌دونم» کاملاً عادیه 😊`,
+      `عالیه ✨ حالا یه سوال کوچیک:<br>نقطه قوت ذهنیت رو بیشتر کجا می‌بینی؟ کلامی، عددی، منطقی... یا هنوز مطمئن نیستی؟ همه جواب‌ها درستن.`,
+      `ممنون 💛<br>از نظر نقطه قوت ذهنی خودت رو چطور توصیف می‌کنی؟ اگر تست زدی همون حس رو بگو؛ اگر نه، حدس خودت کافیه.`
+    ],
+    formal: [
+      `حوزه علاقه‌مندی ثبت شد.<br><br>نقطه قوت ذهنی خود را چگونه ارزیابی می‌کنید؟ در صورت انجام تست‌های مغزستان، می‌توانید به نتایج آن استناد کنید.`,
+      `ثبت شد.<br><br>لطفاً نقطه قوت ذهنی غالب خود را مشخص کنید.`,
+      `متوجه شدم.<br><br>ارزیابی شما از نقطه قوت ذهنی‌تان چیست؟`
+    ],
+    energetic: [
+      `عالیه! 🚀 حالا بگو نقطه قوت ذهنیت کجاست؟<br>کلامی، عددی، منطقی، تصویری... یا هنوز مطمئن نیستی؟ همه گزینه‌ها باحالن!`,
+      `حله! 💪 نقطه قوتت چیه؟<br>هر چی باشه می‌تونیم روش حساب کنیم. بزن!`,
+      `آفرین! 🔥 حالا بگو ذهنیت بیشتر تو کدوم زمینه قویه؟`
+    ],
+    calm: [
+      `خوبه 🌱<br>از نظر نقطه قوت ذهنی خودت رو چطور می‌بینی؟ اگر مطمئن نیستی، «نمی‌دانم» هم کاملاً قابل قبوله.`,
+      `ممنون 🌿<br>نقطه قوت ذهنیت رو اگر بخوای توصیف کنی، چی می‌گی؟ عجله‌ای نیست.`,
+      `آروم بگو 🌱 نقطه قوتت بیشتر کجاست؟ هر جوابی درسته.`
+    ]
+  });
+  advBot(msg);
+  advChoices(ADV_STRENGTHS, o3 => {
+    advState.strength = o3.id;
+    setTimeout(() => advAskGoal(), 280);
+  });
+}
+
+function advAskGoal(){
+  const msg = toneText({
+    warm: [
+      `خیلی خوبه 🌱<br>هدف اصلیت از این گپ چیه؟ هر چی که الان برات مهم‌تره رو انتخاب کن، یا اگر چیزی به ذهنت نمی‌رسه، «کمی از همه» هم عالیه.`,
+      `عالی 💛 حالا بگو هدفت از این گفت‌وگو چیه؟<br>کنکور، انتخاب رشته، تمرکز... یا یه کم از همه؟ هر چی باشه خوبه.`,
+      `ممنون ✨<br>الان کدوم هدف برات اولویت داره؟ راحت انتخاب کن.`
+    ],
+    formal: [
+      `نقطه قوت ثبت شد.<br><br>هدف اصلی شما از این مشاوره چیست؟`,
+      `متوجه شدم.<br><br>لطفاً هدف اصلی‌تان را مشخص کنید.`,
+      `ثبت شد.<br><br>هدف شما از این جلسه مشاوره کدام است؟`
+    ],
+    energetic: [
+      `حله! 🔥 حالا بگو هدفت از این گفت‌وگو چیه؟<br>کنکور، انتخاب رشته، تمرکز، مسیر شغلی... هر چی باشه می‌تونیم روش کار کنیم!`,
+      `آفرین! 🚀 هدف اصلیت چیه؟ بزن تا بریم سراغش!`,
+      `حله قهرمان! 💪 الان کدوم هدف بیشتر برات می‌سوزه؟`
+    ],
+    calm: [
+      `ممنون 🌿<br>هدف اصلیت از این گفت‌وگو چیه؟ هر گزینه‌ای که الان برات نزدیک‌تره کافیه.`,
+      `خوبه 🌱<br>اگر بخوای یکی از این هدف‌ها رو انتخاب کنی، کدوم الان برات مهم‌تره؟`,
+      `آروم بگو 🌿 هدف اصلیت چیه؟ هر چی به دلت نزدیک‌تره.`
+    ]
+  });
+  advBot(msg);
+  advChoices(ADV_GOALS, o4 => {
+    advState.goal = o4.id;
+    setTimeout(() => advAskHours(), 280);
+  });
+}
+
+function advAskHours(){
+  const msg = toneText({
+    warm: [
+      `آخرین سوال کوچولو ⏰<br>تقریباً روزی چند ساعت می‌تونی برای درس یا پیشرفت تحصیلی وقت بذاری؟ (هر چی واقعی‌تر بگی بهتره، حتی کم بودن هم کاملاً قابل احترامه)`,
+      `یکی مونده 😊<br>روزی حدوداً چند ساعت وقت آزاد برای درس داری؟ صادقانه بگو، کم هم باشه اشکالی نداره.`,
+      `آخرین قدم 💛<br>تقریباً روزی چند ساعت می‌تونی برای پیشرفت تحصیلی کنار بذاری؟`
+    ],
+    formal: [
+      `هدف ثبت شد.<br><br>تقریباً روزانه چند ساعت می‌توانید به مطالعه یا پیشرفت تحصیلی اختصاص دهید؟`,
+      `متوجه شدم.<br><br>لطفاً میزان تقریبی زمان روزانه خود برای مطالعه را مشخص کنید.`,
+      `ثبت شد.<br><br>ساعات تقریبی مطالعه روزانه شما چقدر است؟`
+    ],
+    energetic: [
+      `آخرین سوال و بعدش می‌ریم سراغ برنامه! ⏱️<br>روزی چند ساعت می‌تونی وقت بذاری؟ واقعی بگو تا برنامه کاربردی برات بچینم!`,
+      `یکی مونده و تموم! 🔥<br>روزی چند ساعت وقت داری؟ بگو تا برات برنامه بترکونم!`,
+      `آخرین قدم 💪<br>تقریباً روزی چند ساعت می‌تونی برای درس وقت بذاری؟`
+    ],
+    calm: [
+      `آخرین سوال آروم 🌙<br>تقریباً روزی چند ساعت می‌تونی برای درس وقت بذاری؟ هر عددی که واقعی باشه خوبه.`,
+      `یکی مونده 🌿<br>اگر بخوای بگی روزی حدوداً چند ساعت وقت داری، کمک می‌کنه برنامه واقعی‌تری بدیم.`,
+      `آخرین قدم ملایم 🌱<br>روزی چند ساعت تقریباً می‌تونی کنار بذاری؟`
+    ]
+  });
+  advBot(msg);
+  advChoices(ADV_HOURS, o5 => {
+    advState.hours = o5.id;
+    setTimeout(() => advAdvise(), 350);
+  });
+}
+
+function advAdvise(){
+  const path = ADV_PATHS[advState.interest] || ADV_PATHS.unsure;
+  const levelNote = {
+    middle: "در متوسطه اول تمرکز روی <strong>پایه قوی</strong> و عادت مطالعه خیلی باحاله؛ عجله برای تخصص هنوز لازم نیست 🌱",
+    high: "در متوسطه دوم انتخاب رشته و کنکور جدی‌تر می‌شه؛ تعادل بین پایه و تست‌زنی کمکت می‌کنه آروم‌تر پیش بری 💪",
+    preuni: "این مرحله برای <strong>برنامه‌ی فشرده ولی واقع‌بینانه</strong> و مرور هدفمند عالیه 🔥",
+    uni: "تو دانشگاه روی مهارت عمیق، پروژه و آشنایی با آدم‌های هم‌مسیر سرمایه‌گذاری کن 🚀",
+    other: "اولویت قشنگ اینه که یه هدف کوتاه‌مدت برای سه ماه آینده برات تعریف بشه ✨"
+  }[advState.level] || "";
+
+  const strengthTip = {
+    verbal: "نقطه قوت کلامیت رو با خلاصه‌نویسی و توضیح دادن درس به دیگران خیلی راحت قوی‌تر می‌کنی 🗣️",
+    math: "مسئله‌های چالش‌برانگیز و الگوهای عددی رو آروم‌آروم وارد برنامه‌ت کن، لذت‌بخشه 🧮",
+    logic: "معما، استدلال و تحلیل گزینه‌ها تو تست‌ها برات تمرین عالی و سرگرم‌کننده‌ایه 🧩",
+    visual: "از نقشه ذهنی، شکل و رنگ برای فهم و حفظ استفاده کن؛ ذهنت عاشقش می‌شه 🎨",
+    speed: "تمرین زمان‌دار کوتاه (۱۰–۱۵ دقیقه) تمرکزت رو نرم و طبیعی بالاتر می‌بره ⏱️",
+    creative: "برای هر موضوع یه مثال غیرمعمول بساز؛ یادگیری خیلی عمیق‌تر و شیرین‌تر می‌شه 💡",
+    unknown: "اگر دوست داشتی از تب «تست‌ها» چند بخش رو امتحان کن؛ تصویر واضح‌تری از نقاط قوتت می‌گیری 🌈"
+  }[advState.strength] || "";
+
+  const hoursPlan = {
+    low: "با حدود پنجاه دقیقه متمرکز و بدون گوشی شروع کن؛ کیفیت از کمیت خیلی مهم‌تره ☕",
+    mid: "یه بلوک ۹۰ دقیقه‌ای عمیق + یه مرور کوتاه شبانه واقعاً ایده‌آله 📚",
+    high: "مطالعه رو به ۲–۳ بلوک تقسیم کن و بینشون استراحت واقعی بذار 🌿",
+    intense: "مراقب فرسودگی باش؛ هر ۹۰ دقیقه یه استراحت، خواب کافی و کمی حرکت ضروری‌ان 💤"
+  }[advState.hours] || "";
+
+  const goalExtra = {
+    konkur: "هفته‌ای یه آزمون جامع زمان‌دار بذار و غلط‌هات رو آروم تو یه دفتر جدا بنویس 📝",
+    major: "۳ رشته نزدیک به علاقه و نقطه قوتت رو انتخاب کن و اگر شد با دانشجوهاشون گپ بزن 🎓",
+    study: "تکنیک «بخوان → ببند کتاب → با صدای بلند بگو» رو برای فصل‌های سخت امتحان کن، معجزه می‌کنه ✨",
+    focus: "گوشی رو یه کم دورتر بذار و تکنیک پومودورو (۲۵ + ۵) رو دو هفته امتحان کن 📵",
+    career: "یه مهارت مکمل (مثل زبان یا یه نرم‌افزار) رو موازی با درس پیش ببر 💼",
+    all: "برای ماه آینده فقط <strong>یه هدف اصلی</strong> بنویس و بقیه رو فرعی کن؛ سبک‌تر می‌شی 🌟"
+  }[advState.goal] || "";
+
+  const intro = toneText({
+    warm: [
+      "ممنون که با من حرف زدی 💛 بر اساس چیزایی که گفتی، این جمع‌بندی دوستانه من برات هست:",
+      "خوشحالم از این گپ 💛 با توجه به حرف‌هات، این پیشنهادهای من برات:",
+      "دمت گرم که جواب دادی ✨ این خلاصه خودمونی من از مسیرته:"
+    ],
+    formal: [
+      "با تشکر از پاسخ‌های شما. بر اساس اطلاعات ارائه‌شده، خلاصه پیشنهادها به شرح زیر است:",
+      "متشکرم. جمع‌بندی پیشنهادها بر اساس پاسخ‌های شما:",
+      "بر اساس داده‌های ثبت‌شده، خلاصه مشاوره‌ای به این شرح است:"
+    ],
+    energetic: [
+      "آفرین که تا اینجا اومدی! 🔥 بر اساس حرف‌هات این جمع‌بندی پرانرژی برات آماده‌ست:",
+      "دمت گرم قهرمان! 💪 این برنامه برات آماده‌ست:",
+      "عالی پیش اومدیم! 🚀 این خلاصه انگیزشی مسیرته:"
+    ],
+    calm: [
+      "ممنون که آروم و با حوصله جواب دادی 🌿 این خلاصه حمایت‌گر من برات هست:",
+      "خوبه که تا اینجا اومدی 🌱 این پیشنهادهای ملایم من برای توست:",
+      "با تشکر 🌿 بر اساس حرف‌هات، این جمع‌بندی آروم برات نوشتم:"
+    ]
+  });
+  const outro = toneText({
+    warm: [
+      "اگر دلت خواست، می‌تونیم روی <strong>یه موضوع مشخص</strong> (مثل انتخاب بین دو رشته یا برنامه هفتگی) دقیق‌تر حرف بزنیم. هر کدوم رو خواستی انتخاب کن، یا اگر فعلاً کافیه، همونم کاملاً خوبه 😊",
+      "اگر دوست داشتی یکی از این‌ها رو انتخاب کن تا دقیق‌تر بریم روش؛ وگرنه فعلاً کافیه و هیچ اشکالی نداره 💛",
+      "هر کدوم از گزینه‌های پایین رو خواستی بزن؛ اگر هم الان تموم کنی کاملاً خوبه 😊"
+    ],
+    formal: [
+      "در صورت تمایل می‌توانیم روی یکی از موضوعات زیر دقیق‌تر تمرکز کنیم. گزینه موردنظر را انتخاب کنید.",
+      "در صورت نیاز، یکی از موارد زیر را برای ادامه انتخاب نمایید.",
+      "می‌توانید یکی از گزینه‌های زیر را برای ادامه مشاوره انتخاب کنید."
+    ],
+    energetic: [
+      "حالا اگر آماده‌ای، یکی از این موضوعات رو انتخاب کن تا دقیق‌تر بریم روش! 🚀 یا اگر فعلاً کافیه، بگو تا تموم کنیم.",
+      "کدوم رو می‌خوای عمیق‌تر بریم؟ بزن بریم! 🔥 یا اگر کافیه، بگو تموم کنیم.",
+      "یکی از اینا رو انتخاب کن تا حسابی روش کار کنیم 💪 یا فعلاً کافیه؟"
+    ],
+    calm: [
+      "اگر مایل باشی می‌تونیم روی یکی از این موضوعات آروم‌تر حرف بزنیم. هر کدوم رو خواستی انتخاب کن؛ عجله‌ای نیست 🌿",
+      "هر کدوم از گزینه‌ها رو خواستی انتخاب کن. اگر هم الان کافیه، کاملاً قابل قبوله 🌱",
+      "اگر دوست داشتی یکی رو انتخاب کن؛ اگر نه، همین‌جا هم خوبه 🌿"
+    ]
+  });
+
+  advBot(`
+    ${intro}
+    <div class="adv-card">
+      <h4>${path.title} 🛤️</h4>
+      <ul>${path.items.map(x => `<li>${x}</li>`).join("")}</ul>
+    </div>
+    <div class="adv-card">
+      <h4>نکته مقطع تحصیلی 📌</h4>
+      <p style="margin:0">${levelNote}</p>
+    </div>
+    <div class="adv-card">
+      <h4>تقویت نقطه قوت 💪</h4>
+      <p style="margin:0">${strengthTip}</p>
+    </div>
+    <div class="adv-card">
+      <h4>برنامه زمان ⏰</h4>
+      <p style="margin:0">${hoursPlan}</p>
+    </div>
+    <div class="adv-card">
+      <h4>گام بعدی مرتبط با هدفت 🎯</h4>
+      <p style="margin:0">${goalExtra}</p>
+    </div>
+    <p style="margin-top:12px">${outro}</p>
+  `);
+
+  advChoices([
+    {id:"week", label:"برنامه هفتگی نمونه بده 📅"},
+    {id:"two", label:"بین دو علاقه مرددم 🤔"},
+    {id:"stress", label:"استرس و بی‌انگیزگی 😔"},
+    {id:"done", label:"فعلاً کافیه، ممنون 💚"}
+  ], o => {
+    if(o.id === "done"){
+      const bye = toneText({
+        warm: [
+          "خواهش می‌کنم 🌟 هر وقت دلت خواست از همین تب برگرد، بازم با هم گپ می‌زنیم. موفق باشی و حواست به خودت باشه 💛",
+          "قابلی نداشت 💛 هر وقت برگشتی خوشحال می‌شم دوباره حرف بزنیم. مراقب خودت باش ✨",
+          "مرسی از تو 😊 هر وقت خواستی اینجا هستم. موفق باشی 🌟"
+        ],
+        formal: [
+          "با تشکر. در صورت نیاز می‌توانید دوباره از همین بخش مشاوره را آغاز کنید. موفق باشید.",
+          "سپاس از همراهی شما. در صورت تمایل می‌توانید مجدداً مشاوره را شروع کنید.",
+          "موفق باشید. این بخش هر زمان در دسترس شماست."
+        ],
+        energetic: [
+          "دمت گرم! 🔥 هر وقت برگشتی بازم با هم می‌ترکونیم. موفق باشی قهرمان! 💪",
+          "آفرین که اومدی! 🚀 هر وقت خواستی برگرد تا دوباره بتازیم. موفق باشی!",
+          "عالی بود! 💪 برو بترکون، هر وقت برگشتی آماده‌ام!"
+        ],
+        calm: [
+          "خواهش می‌کنم 🌿 هر وقت خواستی برگرد. آروم پیش برو و حواست به خودت باشه.",
+          "ممنون 🌱 هر وقت دلت خواست دوباره سر بزن. قدم‌به‌قدم پیش برو.",
+          "خوبه 🌿 مراقب خودت باش. هر وقت آماده بودی، اینجا هستم."
+        ]
+      });
+      setTimeout(() => advBot(bye), 200);
+      return;
+    }
+    if(o.id === "week"){
+      setTimeout(() => {
+        advBot(`
+          یه چارچوب ساده و انعطاف‌پذیر هفتگی برات نوشتم 📅<br>
+          (هر جور که دوست داری می‌تونی تغییرش بدی)
+          <div class="adv-card">
+            <ul>
+              <li><strong>شنبه تا چهارشنبه:</strong> ۲ بلوک مطالعه اصلی + ۱ مرور کوتاه</li>
+              <li><strong>پنجشنبه:</strong> آزمون یا تمرین زمان‌دار + تحلیل غلط‌ها</li>
+              <li><strong>جمعه:</strong> نیم‌روز استراحت فعال + مرور سبک نکات ضعیف</li>
+              <li>هر روز: ۱۰ دقیقه برنامه‌ریزی فردا + خواب منظم 😴</li>
+            </ul>
+          </div>
+          اگر دوست داشتی بگو تقریباً روزی چند ساعت وقت داری تا دقیق‌ترش کنم 😊
+        `);
+        advFreeText("مثلاً: روزی ۲ ساعت، بیشتر عصرها", v => {
+          setTimeout(() => advBot(`با حدود «${v}» خیلی خوبه 🙌 پیشنهاد می‌کنم یه بلوک اصلی ثابت تو همون ساعاتی که گفتی بذاری و گوشی رو یه کم دورتر نگه داری. بعد از یه هفته فقط یه چیز رو اندازه بگیر: چند جلسه رو کامل تموم کردی؟ همون رو آروم بهتر کن 💚`), 250);
+        });
+      }, 250);
+      return;
+    }
+    if(o.id === "two"){
+      setTimeout(() => {
+        advBot("دو گزینه‌ای که بینشون مرددی رو بنویس (مثلاً: تجربی یا ریاضی / حقوق یا روان‌شناسی) ✍️<br>هر چی به ذهنت می‌رسه کافیه.");
+        advFreeText("دو گزینه را بنویس...", v => {
+          setTimeout(() => advBot(`
+            برای تصمیم بین «${v}» این سه سوال آروم رو از خودت بپرس 💭<br><br>
+            ۱) کدوم رو حتی اگر سخت باشه، حاضرید شش ماه براش وقت بذارید؟<br>
+            ۲) تو کدوم بیشتر حس «توانایی رشد» دارید تا فقط علاقه لحظه‌ای؟<br>
+            ۳) بازار کار و سبک زندگی فارغ‌التحصیلانش با ارزش‌هاتون جور درمیاد؟<br><br>
+            هر کدوم دو امتیاز از سه گرفت، همون رو برای سه ماه آزمایشی اصلی بذار. هنوز می‌شه مسیر رو اصلاح کرد، نگران نباش 🌱
+          `), 250);
+        });
+      }, 250);
+      return;
+    }
+    if(o.id === "stress"){
+      setTimeout(() => advBot(`
+        استرس و بی‌انگیزگی خیلی وقتا از <strong>هدف مبهم</strong> یا <strong>برنامه غیرواقعی</strong> میاد. آروم باش، راه‌حل‌های کوچیک و مهربون وجود داره 💛
+        <div class="adv-card">
+          <ul>
+            <li>هدف رو کوچیک کن: «امروز فقط یه فصل» خیلی بهتر از «باید همه‌چیز رو جمع کنم» هست 📖</li>
+            <li>شروع ۲ دقیقه‌ای: فقط کتاب رو باز کن و یه پاراگراف بخون؛ معمولاً ادامه میاد ✨</li>
+            <li>هفته‌ای یه پاداش کوچیک غیرصفحه نمایشی برای خودت بذار 🎁</li>
+            <li>اگر اضطراب پایدار بود، با مشاور مدرسه یا متخصص حرف بزن؛ این بخشی از مسیر سالمه و کاملاً عادیه 🤝</li>
+          </ul>
+        </div>
+      `), 250);
+    }
+  });
+}
+
+advEl("advRestart").onclick = () => advStart();
+
+// ================= Init (tests + tabs) =================
+renderHome();
+showTab("videos");
+</script>
+<style>
+#installBanner{position:fixed;inset-inline:12px;bottom:12px;z-index:9999;display:none;align-items:center;gap:12px;
+  max-width:560px;margin-inline:auto;padding:12px 14px;border-radius:16px;background:var(--card-bg,#fff);color:var(--text,#1e293b);
+  border:1px solid var(--border,#e2e8f0);box-shadow:0 8px 30px rgba(0,0,0,.2);font-family:var(--font,Tahoma,sans-serif);
+  backdrop-filter:blur(10px);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+#installBanner.show{display:flex}
+#installBanner img{width:44px;height:44px;border-radius:12px;flex:none}
+#installMsg{flex:1;font-size:.9rem;line-height:1.7}
+#installBtn{flex:none;border:0;border-radius:999px;padding:8px 16px;background:var(--accent,#2563eb);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#installClose{flex:none;border:0;background:transparent;color:var(--muted,#64748b);font-size:1.3rem;cursor:pointer;line-height:1;padding:4px 6px}
+</style>
+<div id="installBanner" role="dialog" aria-label="نصب برنامه">
+  <img src="icons/icon-192.png" alt="">
+  <div id="installMsg"></div>
+  <button id="installBtn" type="button">نصب</button>
+  <button id="installClose" type="button" aria-label="بستن">×</button>
+</div>
+<script>
+/* ===== کلیدهای Supabase (اینجا ویرایش کن) ===== */
+window.MOGHZ_CONFIG = {
+  SUPABASE_URL: "https://lvdqbaoizdzpvofhbhii.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_IY_KPnROKwiTUPduZCq7eA_Y3N5AKmv",
+  TABLE: "results"
+};
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
